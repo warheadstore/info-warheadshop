@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  
+  <!-- 1. Beranda / Homepage (Utama) -->
+  <url>
+    <loc>https://info.warhead1.shop</loc>
+    <lastmod>2026-08-23</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://info.warhead1.shopassets/img/logo-utama.png</image:loc>
+      <image:title>WARHEAD SHOP — Logo Resmi WARHEAD SHOP Digital Platform</image:title>
+      <image:caption>Logo resmi WARHEAD SHOP, platform ekosistem digital yang dibuat oleh developer Ramadani Muhammad</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://info.warhead1.shopassets/img/logo.png</image:loc>
+      <image:title>Ramadani Muhammad — Founder WARHEAD SHOP</image:title>
+      <image:caption>Foto resmi Ramadani Muhammad, Founder dan Lead Developer WARHEAD SHOP</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://info.warhead1.shopassets/img/banner.png</image:loc>
+      <image:title>WARHEAD SHOP Ecosystem Banner</image:title>
+      <image:caption>Ekosistem Produk Digital WARHEAD SHOP</image:caption>
+    </image:image>
+  </url>
+
+  <!-- 2. Tentang Founder & Ekosistem (Ramadani Muhammad / Ramadani) -->
+  <url>
+    <loc>https://info.warhead1.shoptentang.html</loc>
+    <lastmod>2026-08-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://info.warhead1.shopassets/img/logo.png</image:loc>
+      <image:title>Ramadani Muhammad — Profil Founder WARHEAD SHOP</image:title>
+      <image:caption>Mengenal Ramadani Muhammad, Solo Developer dan Pendiri Ekosistem WARHEAD SHOP</image:caption>
+    </image:image>
+  </url>
+
+  <!-- 3. Katalog Produk & Layanan -->
+  <url>
+    <loc>https://info.warhead1.shopproduk.html</loc>
+    <lastmod>2026-08-23</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://info.warhead1.shopassets/img/logo-yna-prem.png</image:loc>
+      <image:title>WARHEAD PREM — Dashboard Reseller Produk Digital</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://info.warhead1.shopassets/img/logo-yna-apk-prem.png</image:loc>
+      <image:title>WARHEAD APK PREM — Reseller Aplikasi Premium APK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://info.warhead1.shopassets/img/logo-yna-panel.png</image:loc>
+      <image:title>WARHEAD PANEL — Hosting Panel Server Pterodactyl</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://info.warhead1.shopassets/img/logo-yna-tourl.png</image:loc>
+      <image:title>WARHEAD TOURL — Image Hosting dan URL Shortener</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://info.warhead1.shopassets/img/logo-yna-pay.png</image:loc>
+      <image:title>WARHEAD PAY — Payment Gateway QRIS Whitelabel</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://info.warhead1.shopassets/img/logo-yna-convert.png</image:loc>
+      <image:title>WARHEAD CONVERT — Kompresi dan Konversi File Online</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://info.warhead1.shopassets/img/logo-yna-tools.png</image:loc>
+      <image:title>WARHEAD TOOLS — Kumpulan Utility Digital &amp; Enhancer</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://info.warhead1.shopassets/img/logo-yna-ai.png</image:loc>
+      <image:title>WARHEAD AI — Asisten Kecerdasan Buatan Serbaguna</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://info.warhead1.shopassets/img/logo-yna-administration.png</image:loc>
+      <image:title>WARHEAD ADMINISTRATION — Legalitas &amp; Dokumentasi Ekosistem</image:title>
+    </image:image>
+  </url>
+
+  <!-- 4. Halaman Khusus 9 Ekosistem Digital -->
+  <url>
+    <loc>https://info.warhead1.shopyna-prem.html</loc>
+    <lastmod>2026-08-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://info.warhead1.shopyna-apk-prem.html</loc>
+    <lastmod>2026-08-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://info.warhead1.shopyna-panel.html</loc>
+    <lastmod>2026-08-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://info.warhead1.shopyna-tourl.html</loc>
+    <lastmod>2026-08-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://info.warhead1.shopyna-pay.html</loc>
+    <lastmod>2026-08-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://info.warhead1.shopyna-convert.html</loc>
+    <lastmod>2026-08-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://info.warhead1.shopyna-tools.html</loc>
+    <lastmod>2026-08-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://info.warhead1.shopyna-ai.html</loc>
+    <lastmod>2026-08-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://info.warhead1.shopyna-administration.html</loc>
+    <lastmod>2026-08-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- 5. Partner Resmi & Reseller Directory -->
+  <url>
+    <loc>https://info.warhead1.shoppartner.html</loc>
+    <lastmod>2026-08-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- 6. Kontak & Saluran Komunitas -->
+  <url>
+    <loc>https://info.warhead1.shopkontak.html</loc>
+    <lastmod>2026-08-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- 7. Tanya Jawab (FAQ) -->
+  <url>
+    <loc>https://info.warhead1.shopfaq.html</loc>
+    <lastmod>2026-08-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 8. Panduan Order -->
+  <url>
+    <loc>https://info.warhead1.shoporder.html</loc>
+    <lastmod>2026-08-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 9. Metode Pembayaran -->
+  <url>
+    <loc>https://info.warhead1.shoppayment.html</loc>
+    <lastmod>2026-08-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://info.warhead1.shopassets/img/qris.jpg</image:loc>
+      <image:title>Metode Pembayaran QRIS Resmi WARHEAD SHOP — Ramadani Muhammad</image:title>
+    </image:image>
+  </url>
+
+</urlset>

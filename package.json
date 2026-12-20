@@ -1,0 +1,12 @@
+{
+  "name": "warhead-store-web",
+  "version": "1.0.0",
+  "description": "Official Web Platform for WARHEAD STORE",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["warhead", "digital-store"],
+  "author": "WARHEAD STORE",
+  "license": "ISC"
+}

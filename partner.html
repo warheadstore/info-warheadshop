@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program Partner Resmi — WARHEAD SHOP</title>
+  <meta name="description" content="Program Partner WARHEAD SHOP saat ini sedang CLOSE. Pendaftaran partner belum tersedia untuk sementara waktu. Silakan gunakan layanan digital WARHEAD SHOP lainnya melalui website resmi.">
+  <link rel="icon" type="image/png" href="assets/img/logo-utama.png">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <style>
+    .partner-item-row {
+      background: rgba(14, 10, 30, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .partner-item-row:hover {
+      background: rgba(22, 16, 45, 0.85);
+      border-color: rgba(34, 211, 238, 0.4);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 20px rgba(34, 211, 238, 0.15);
+    }
+    .partner-btn-copy {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f0eeff;
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+    .partner-btn-copy:hover {
+      background: rgba(34, 211, 238, 0.2);
+      border-color: #22d3ee;
+      color: #22d3ee;
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.3);
+    }
+    .partner-btn-chat {
+      background: linear-gradient(135deg, rgba(37, 211, 102, 0.2), rgba(34, 211, 238, 0.2));
+      border: 1px solid rgba(37, 211, 102, 0.4);
+      color: #25d366;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+    .partner-btn-chat:hover {
+      background: #25d366;
+      color: #050410;
+      border-color: #25d366;
+      box-shadow: 0 0 15px rgba(37, 211, 102, 0.5);
+      transform: scale(1.03);
+    }
+    .partner-featured-card {
+      background: linear-gradient(135deg, rgba(192, 38, 211, 0.12), rgba(34, 211, 238, 0.12));
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: var(--radius-xl);
+      padding: var(--space-2xl);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--space-xl);
+      align-items: center;
+      margin-bottom: var(--space-2xl);
+      position: relative;
+      overflow: hidden;
+    }
+    @media (max-width: 768px) {
+      .partner-featured-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Loader with Self-Drawing YNA Logo & Percentage Counter -->
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <div class="loader-svg-wrap">
+        <svg class="loader-svg" viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="loaderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#22d3ee"/>
+              <stop offset="50%" stop-color="#c026d3"/>
+              <stop offset="100%" stop-color="#e879f9"/>
+            </linearGradient>
+            <filter id="loaderGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feComposite in="SourceGraphic" in2="blur" operator="over" />
+            </filter>
+          </defs>
+          <circle class="loader-orbit" cx="100" cy="100" r="88" fill="none" stroke="rgba(192,38,211,0.25)" stroke-width="2" stroke-dasharray="8 6"/>
+          <polygon class="loader-star-draw" points="100,18 124,62 174,62 136,98 152,148 100,118 48,148 64,98 26,62 76,62" fill="none" stroke="url(#loaderGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#loaderGlow)"/>
+          <polygon class="loader-hex-draw" points="100,34 150,62 150,122 100,150 50,122 50,62" fill="none" stroke="rgba(34,211,238,0.7)" stroke-width="2" stroke-linecap="round"/>
+          <path class="loader-text-draw" d="M82,82 L94,100 L94,118 M106,82 L94,100 M110,118 L110,82 L122,118 L122,82" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="loader-brand-title">WARHEAD SHOP</div>
+      <div class="loader-tagline">WARHEAD Digital Platform</div>
+      <div class="loader-progress-wrap">
+        <div class="loader-bar"><div class="loader-bar-fill" id="loaderBarFill"></div></div>
+        <span class="loader-percent" id="loaderPercent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Background layers with Motion Video & Cyber Grid -->
+  <div class="bg-video-wrap">
+    <video autoplay muted loop playsinline poster="assets/img/banner.png">
+      <source src="assets/img/yna.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="bg-aurora-motion"></div>
+  <div class="bg-motion-grid"></div>
+  <div class="bg-overlay"></div>
+  <div class="bg-grid"></div>
+  <div class="bg-grain"></div>
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+  <canvas id="liquidCanvas" style="position:fixed;inset:0;z-index:0;pointer-events:none;"></canvas>
+  <div id="mouseGlow" class="mouse-glow"></div>
+
+  <!-- Navbar -->
+  <header id="mainHeader" class="header">
+    <nav class="header-inner container" aria-label="Navigasi Utama">
+      <a href="index.html" class="header-brand">
+        <img src="assets/img/logo-utama.png" onerror="this.src='assets/img/logo.png'" alt="WARHEAD SHOP" class="header-logo">
+        <span class="header-title">WARHEAD SHOP</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <div id="navLinks" class="nav-links">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="produk.html" class="nav-link">Produk</a>
+        
+        <!-- Ekosistem Mega Dropdown -->
+        <div class="nav-dropdown">
+          <a href="produk.html#ekosistem" class="nav-dropdown-trigger">
+            Ekosistem
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+          <div class="dropdown-menu">
+            <div class="dropdown-header-title">9 Platform Ekosistem Digital</div>
+            <div class="dropdown-grid">
+              <a href="https://tools.warhead1.shop" target="_blank" rel="noopener noreferrer" class="dropdown-item">
+                <img src="assets/img/eco/web-info.png" alt="Tools Warhead Shop">
+                <div>
+                  <span class="dropdown-item-title">Tools Warhead Shop</span>
+                  <span class="dropdown-item-desc">Platform berbagai tools digital</span>
+                </div>
+              </a>
+              
+              <a href="yna-prem.html" class="dropdown-item">
+                <img src="assets/img/logo-yna-prem.png" alt="WARHEAD PREM">
+                <div>
+                  <span class="dropdown-item-title">WARHEAD PREM</span>
+                  <span class="dropdown-item-desc">Dashboard Reseller Digital</span>
+                </div>
+              </a>
+              <a href="yna-apk-prem.html" class="dropdown-item">
+                <img src="assets/img/logo-yna-apk-prem.png" alt="WARHEAD APK PREM">
+                <div>
+                  <span class="dropdown-item-title">WARHEAD APK PREM</span>
+                  <span class="dropdown-item-desc">Reseller APK & Bot Auto</span>
+                </div>
+              </a>
+              <a href="yna-panel.html" class="dropdown-item">
+                <img src="assets/img/logo-yna-panel.png" alt="WARHEAD PANEL">
+                <div>
+                  <span class="dropdown-item-title">WARHEAD PANEL</span>
+                  <span class="dropdown-item-desc">Panel Hosting Pterodactyl</span>
+                </div>
+              </a>
+              <a href="yna-tourl.html" class="dropdown-item">
+                <img src="assets/img/logo-yna-tourl.png" alt="WARHEAD TOURL">
+                <div>
+                  <span class="dropdown-item-title">WARHEAD TOURL</span>
+                  <span class="dropdown-item-desc">Image Hosting & Shortlink</span>
+                </div>
+              </a>
+              <a href="yna-pay.html" class="dropdown-item">
+                <img src="assets/img/logo-yna-pay.png" alt="WARHEAD PAY">
+                <div>
+                  <span class="dropdown-item-title">WARHEAD PAY</span>
+                  <span class="dropdown-item-desc">Payment Gateway QRIS</span>
+                </div>
+              </a>
+              <a href="yna-convert.html" class="dropdown-item">
+                <img src="assets/img/logo-yna-convert.png" alt="WARHEAD CONVERT">
+                <div>
+                  <span class="dropdown-item-title">WARHEAD CONVERT</span>
+                  <span class="dropdown-item-desc">Kompresi & Konversi File</span>
+                </div>
+              </a>
+              <a href="yna-tools.html" class="dropdown-item">
+                <img src="assets/img/logo-yna-tools.png" alt="WARHEAD TOOLS">
+                <div>
+                  <span class="dropdown-item-title">WARHEAD TOOLS</span>
+                  <span class="dropdown-item-desc">Editing & Web Utility</span>
+                </div>
+              </a>
+              <a href="yna-ai.html" class="dropdown-item">
+                <img src="assets/img/logo-yna-ai.png" alt="WARHEAD AI">
+                <div>
+                  <span class="dropdown-item-title">WARHEAD AI</span>
+                  <span class="dropdown-item-desc">Asisten AI Cerdas</span>
+                </div>
+              </a>
+              <a href="yna-administration.html" class="dropdown-item" style="grid-column: span 2;">
+                <img src="assets/img/logo-yna-administration.png" alt="WARHEAD ADMINISTRATION">
+                <div>
+                  <span class="dropdown-item-title">WARHEAD ADMINISTRATION</span>
+                  <span class="dropdown-item-desc">Legalitas, Kebijakan Privasi & Syarat Layanan</span>
+                </div>
+              </a>
+            </div>
+            <div class="dropdown-footer-links">
+              <a href="order.html" class="dropdown-quick-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+                Cara Order
+              </a>
+              <a href="payment.html" class="dropdown-quick-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
+                Metode Pembayaran
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="order.html" class="nav-link">Cara Order</a>
+        <a href="payment.html" class="nav-link">Pembayaran</a>
+        <a href="partner.html" class="nav-link active">Partner</a>
+        <a href="faq.html" class="nav-link">FAQ</a>
+        <a href="kontak.html" class="nav-link">Kontak</a>
+        <a href="tentang.html" class="nav-link">Tentang</a>
+      </div>
+
+      <div class="header-actions">
+        <a href="https://wa.me/6285156766859?text=Halo%20Admin%20Warhead%20Shop,%20saya%20mau%20tanya, %20partner%20resmi%20WARHEAD%20SHOP%20kapan%20dibuka%20kembali" target="_blank" rel="noopener" class="nav-cta-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <span>Chat Admin</span>
+        </a>
+        <button id="menuToggle" class="menu-toggle" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile drawer -->
+  <aside id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <div class="drawer-inner">
+      <div class="drawer-header">
+        <a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+          <img src="assets/img/logo-utama.png" onerror="this.src='assets/img/logo.png'" alt="WARHEAD SHOP" class="drawer-logo">
+          <span style="font-family:var(--font-display);font-weight:700;font-size:1.1rem;color:#fff;">WARHEAD SHOP</span>
+        </a>
+        <button id="drawerClose" class="drawer-close" aria-label="Tutup menu">&times;</button>
+      </div>
+      <nav id="drawerNav" class="drawer-nav">
+        <div class="drawer-section">
+          <div class="drawer-section-title">Menu Utama</div>
+          <div class="drawer-list">
+            <a href="index.html" class="drawer-link-item"><span>Beranda</span></a>
+            <a href="produk.html" class="drawer-link-item"><span>Produk & Jasa</span><span class="drawer-link-badge">Katalog</span></a>
+            <a href="partner.html" class="drawer-link-item active"><span>Program Partner</span><span class="drawer-link-badge" style="color:var(--warning)">VIP</span></a>
+            <a href="faq.html" class="drawer-link-item"><span>FAQ & Informasi</span></a>
+            <a href="kontak.html" class="drawer-link-item"><span>Kontak Admin</span></a>
+            <a href="tentang.html" class="drawer-link-item"><span>Tentang WARHEAD SHOP</span></a>
+          </div>
+        </div>
+        <div class="drawer-section">
+          <div class="drawer-section-title">9 Ekosistem Digital</div>
+          <div class="drawer-list">
+            <a href="https://tools.warhead1.shop" target="_blank" rel="noopener noreferrer" class="drawer-link-item"><img src="assets/img/eco/web-info.png" alt="Tools Warhead Shop" style="width:20px;height:20px;border-radius:4px;"><span>Tools Warhead Shop</span><span class="drawer-link-badge">Tools</span></a>
+            <a href="yna-prem.html" class="drawer-link-item"><img src="assets/img/logo-yna-prem.png" alt="WARHEAD PREM" style="width:20px;height:20px;border-radius:4px;"><span>WARHEAD PREM</span><span class="drawer-link-badge">Reseller</span></a>
+            <a href="yna-apk-prem.html" class="drawer-link-item"><img src="assets/img/logo-yna-apk-prem.png" alt="WARHEAD APK PREM" style="width:20px;height:20px;border-radius:4px;"><span>WARHEAD APK PREM</span><span class="drawer-link-badge">Bot Auto</span></a>
+            <a href="yna-panel.html" class="drawer-link-item"><img src="assets/img/logo-yna-panel.png" alt="WARHEAD PANEL" style="width:20px;height:20px;border-radius:4px;"><span>WARHEAD PANEL</span><span class="drawer-link-badge">Hosting</span></a>
+            <a href="yna-tourl.html" class="drawer-link-item"><img src="assets/img/logo-yna-tourl.png" alt="WARHEAD TOURL" style="width:20px;height:20px;border-radius:4px;"><span>WARHEAD TOURL</span><span class="drawer-link-badge">Image URL</span></a>
+            <a href="yna-pay.html" class="drawer-link-item"><img src="assets/img/logo-yna-pay.png" alt="WARHEAD PAY" style="width:20px;height:20px;border-radius:4px;"><span>WARHEAD PAY</span><span class="drawer-link-badge">QRIS</span></a>
+            <a href="yna-convert.html" class="drawer-link-item"><img src="assets/img/logo-yna-convert.png" alt="WARHEAD CONVERT" style="width:20px;height:20px;border-radius:4px;"><span>WARHEAD CONVERT</span><span class="drawer-link-badge">Tools</span></a>
+            <a href="yna-tools.html" class="drawer-link-item"><span>WARHEAD TOOLS</span></a>
+            <a href="yna-ai.html" class="drawer-link-item"><span>WARHEAD AI</span></a>
+            <a href="yna-administration.html" class="drawer-link-item"><span>WARHEAD ADMINISTRATION</span></a>
+          </div>
+        </div>
+        <div class="drawer-section">
+          <div class="drawer-section-title">Panduan & Order</div>
+          <div class="drawer-list">
+            <a href="order.html" class="drawer-link-item"><span>Cara Order</span></a>
+            <a href="payment.html" class="drawer-link-item"><span>Metode Pembayaran</span></a>
+          </div>
+        </div>
+      </nav>
+      <div id="drawerSocial" class="drawer-social"></div>
+    </div>
+  </aside>
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+
+  <main>
+    <!-- ═══ 1. HERO SECTION PARTNER ═══ -->
+    <section class="product-hero-wrap">
+      <div class="container">
+        <div class="hero-product-badge" data-aos="fade-down">
+          <span class="live-dot"></span>
+          STATUS PROGRAM PARTNER WARHEAD SHOP
+        </div>
+        <h1 class="hero-title" style="font-size:clamp(2.4rem, 5vw, 3.8rem);margin-bottom:var(--space-sm);" data-aos="fade-up">
+          PROGRAM PARTNER SEDANG CLOSE
+        </h1>
+        <p class="hero-subtitle" style="max-width:640px;margin:0 auto var(--space-2xl);color:var(--muted);font-size:1.05rem;line-height:1.7;" data-aos="fade-up" data-aos-delay="100">
+          Program Partner WARHEAD SHOP saat ini sedang CLOSE. Pendaftaran partner belum tersedia untuk sementara waktu. Silakan nikmati berbagai produk dan layanan digital WARHEAD SHOP melalui website dan sistem otomatis yang tersedia.
+        </p>
+
+        <div style="display:flex;gap:var(--space-md);justify-content:center;flex-wrap:wrap;" data-aos="fade-up" data-aos-delay="200">
+          <a href="https://wa.me/6285156766859?text=Halo%20Mimin%20Warhead,%20kapan%20yaa%20pendaftaran%20Partner%20Resmi%20dibuka%20kembali" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Partner Resmi WARHEAD SHOP Sedang CLOSE
+          </a>
+          <a href="#benefit" class="btn btn-ghost btn-lg">
+            Lihat Informasi Partner Resmi WARHEAD SHOP
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 2. DAFTAR PARTNER RESMI (BESERTA CARD BESAR & TOMBOL SALIN + CHAT) ═══ -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        
+        <!-- CARD BESAR: EKOSISTEM PARTNER RESMI -->
+        <div class="partner-featured-card" data-aos="fade-up">
+          <div>
+            <div style="display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:var(--radius-full);background:rgba(34,211,238,0.15);border:1px solid rgba(34,211,238,0.35);color:#22d3ee;font-size:0.75rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:var(--space-sm);">
+              PARTNER PROGRAM STATUS
+            </div>
+            <h2 style="font-size:clamp(1.6rem, 3.5vw, 2.2rem);color:#fff;margin-bottom:8px;font-weight:700;">
+              PROGRAM PARTNER WARHEAD SHOP SEDANG CLOSE
+            </h2>
+            <p style="color:var(--text-secondary);font-size:0.95rem;line-height:1.7;max-width:680px;margin:0;">
+              Program Partner Resmi WARHEAD SHOP saat ini sedang CLOSE. Pendaftaran partner belum tersedia untuk sementara waktu. Informasi mengenai pembukaan kembali akan diumumkan melalui channel resmi WARHEAD SHOP.
+            </p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;">
+            <div style="font-size:2.2rem;font-weight:800;color:#22d3ee;font-family:var(--font-display);line-height:1;">CLOSE</div>
+            <div style="font-size:0.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:600;">Kemitraan Ditutup</div>
+          </div>
+        </div>
+
+        <!-- Informasi Partner Warhead Shop -->
+        <div style="max-width:480px;margin:0 auto var(--space-xl);" data-aos="fade-up">
+          <div style="position:relative;">
+            <svg style="position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="partnerSearch" placeholder="Cari nama store atau nomor telepon..." style="width:100%;padding:12px 20px 12px 46px;border-radius:var(--radius-full);border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.05);color:#ffffff;outline:none;font-family:inherit;backdrop-filter:blur(20px);font-size:0.9rem;">
+          </div>
+        </div>
+
+        <!-- Compact Partner Rows Grid -->
+        <div class="grid-2" id="partnerGrid" data-aos="fade-up" style="gap:12px;">
+          <div class="glass-card" style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; border: 1px dashed rgba(255, 255, 255, 0.15); border-radius: var(--radius-xl); background: rgba(14, 10, 30, 0.6);">
+            <div style="font-size: 3rem; margin-bottom: 15px;">🤝</div>
+            <h3 style="font-size: 1.4rem; font-weight: 700; color: #fff; margin-bottom: 10px;">Partner Resmi Sedang CLOSE</h3>
+            <p style="color: var(--muted); max-width: 520px; margin: 0 auto 25px auto; font-size: 0.95rem; line-height: 1.6;">
+              Program partner resmi <strong>WARHEAD SHOP</strong> saat ini sedang CLOSE. Pendaftaran partner belum tersedia untuk sementara waktu. Informasi mengenai pembukaan kembali akan diumumkan melalui channel whatsapp resmi WARHEAD SHOP.
+            </p>
+            <a href="https://wa.me/6285156766859?text=Halo%20Admin%20WARHEAD%20SHOP,%20saya%20ingin%20mengetahui%20informasi%20mengenai%20Partner%20WARHEAD%20SHOP%20kenapa%20ditutup" target="_blank" rel="noopener" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 26px; border-radius: var(--radius-full); font-weight: 700;">
+              Lihat Informasi Partner
+            </a>
+          </div>
+        </div>
+              <div>
+                <div style="font-weight:700;color:#fff;font-size:0.95rem;">PROGRAM PARTNER<span style="font-size:0.65rem;background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);padding:1px 6px;border-radius:var(--radius-full);font-weight:700;">Close</span></div>
+                <div style="font-size:0.8rem;color:var(--muted);margin-top:1px;">0851-5676-6859</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button class="partner-btn-copy" onclick="YNA.copyText('085156766859', 'Nomor Admin Warhead Shop tersalin!')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Salin
+              </button>
+              <a href="https://wa.me/6285156766859?text=Halo%20Admin%20WARHEAD%20SHOP,%20saya%20ingin%20mengetahui%20informasi%20mengenai%20Partner%20WARHEAD%20SHOP%20kenapa%20ditutup" target="_blank" rel="noopener" class="partner-btn-chat">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Chat
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ⚠️ ANTI-FRAUD SECURITY NOTICE -->
+        <div class="glass-card" style="margin-top:var(--space-2xl);border:1px solid rgba(239, 68, 68, 0.4);background:rgba(239, 68, 68, 0.06);padding:var(--space-xl);display:flex;align-items:flex-start;gap:16px;" data-aos="fade-up">
+          <div style="width:36px;height:36px;border-radius:50%;background:rgba(239, 68, 68, 0.2);color:#ef4444;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <div style="font-weight:700;color:#ef4444;font-size:0.95rem;margin-bottom:4px;text-transform:uppercase;letter-spacing:1px;">Peringatan Keamanan Transaksi & Anti-Penipuan</div>
+            <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.6;margin:0;">
+              Daftar partner resmi WARHEAD SHOP saat ini sedang tidak tersedia karena program Partner sedang <strong>CLOSE</strong>. Jangan percaya pihak yang mengatasnamakan WARHEAD SHOP sebagai partner resmi tanpa adanya pengumuman atau verifikasi dari channel resmi WARHEAD SHOP. Pihak yang mengaku sebagai partner tanpa verifikasi resmi dapat dipastikan <strong>PALSU / CLONE / PENIPU</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tombol Join Partner Tepat di Bawah List -->
+        <div style="text-align:center;margin-top:var(--space-2xl);" data-aos="fade-up">
+          <a href="https://wa.me/6285156766859?text=Halo%20Admin%20WARHEAD%20SHOP,%20saya%20ingin%20mengetahui%20informasi%20mengenai%20Partner%20WARHEAD%20SHOP%20kenapa%20ditutup?" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Tanya Status Partner Sekarang
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 3. BENEFIT & FASILITAS LENGKAP (DI BAWAH LIST PARTNER) ═══ -->
+    <div id="benefit">
+      <!-- Target Audience (Cocok Untuk) -->
+      <section class="section" style="padding-top:var(--space-2xl);">
+        <div class="container">
+          <div class="section-head" data-aos="fade-up">
+            <span class="section-label">STATUS PROGRAM PARTNER</span>
+            <h2 class="section-title">Kapan Partner Resmi WARHEAD SHOP dibuka kembali?</h2>
+            <p class="section-desc">Program Partner Resmi WARHEAD SHOP saat ini sedang CLOSE dan belum tersedia untuk pendaftaran baru. Belum ada tanggal pasti mengenai pembukaan kembali.</p>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:var(--space-md);" data-aos="fade-up">
+            <div class="glass-liquid" style="padding:var(--space-lg);display:flex;align-items:center;gap:14px;">
+              <div style="width:40px;height:40px;border-radius:12px;background:rgba(34,211,238,0.15);border:1px solid rgba(34,211,238,0.35);color:#22d3ee;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:700;color:#fff;">Informasi Pembukaan Partner Resmi WARHEAD SHOP</div>
+                <div style="font-size:0.8rem;color:var(--muted);">Pengumuman akan tersedia melalui channel whatsapp resmi WARHEAD SHOP.</div>
+              </div>
+            </div>
+
+            <div class="glass-liquid" style="padding:var(--space-lg);display:flex;align-items:center;gap:14px;">
+              <div style="width:40px;height:40px;border-radius:12px;background:rgba(192,38,211,0.15);border:1px solid rgba(192,38,211,0.35);color:#e879f9;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:700;color:#fff;">Kesempatan Terbatas</div>
+                <div style="font-size:0.8rem;color:var(--muted);">Pembukaan Partner dilakukan berdasarkan kebijakan dan periode yang ditentukan oleh admin WARHEAD SHOP.</div>
+              </div>
+            </div>
+
+            <div class="glass-liquid" style="padding:var(--space-lg);display:flex;align-items:center;gap:14px;">
+              <div style="width:40px;height:40px;border-radius:12px;background:rgba(52,211,153,0.15);border:1px solid rgba(52,211,153,0.35);color:#34d399;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:700;color:#fff;">Update Program Partner</div>
+                <div style="font-size:0.8rem;color:var(--muted);">Informasi pembukaan dan perubahan program partner akan diperbarui.</div>
+              </div>
+            </div>
+
+            <div class="glass-liquid" style="padding:var(--space-lg);display:flex;align-items:center;gap:14px;">
+              <div style="width:40px;height:40px;border-radius:12px;background:rgba(251,191,36,0.15);border:1px solid rgba(251,191,36,0.35);color:#fbbf24;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15" cy="12" r="1"/><circle cx="18" cy="12" r="1"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:700;color:#fff;">Layanan Serba Otomatis</div>
+                <div style="font-size:0.8rem;color:var(--muted);">Order, pembayaran & proses layanan didukung sistem otomatis.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 22+ Keuntungan Partner -->
+      <section class="section" style="padding-top:0;">
+        <div class="container">
+          <div class="section-head" data-aos="fade-up">
+            <span class="section-label">WARHEAD SHOP DIGITAL ECOSYSTEM</span>
+            <h2 class="section-title">22+ Satu Tempat Untuk Berbagai Kebutuhan Digital</h2>
+            <p class="section-desc">Mulai dari produk digital, top up game, layanan premium, hingga sistem otomatis untuk mempermudah setiap kebutuhan digital Anda.</p>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:var(--space-md);" data-aos="fade-up">
+            
+            <div class="glass-card" style="padding:var(--space-lg);display:flex;gap:14px;align-items:flex-start;">
+              <div style="width:24px;height:24px;border-radius:50%;background:rgba(52,211,153,0.2);color:#34d399;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:700;color:#fff;margin-bottom:2px;">Harga Terjangkau</div>
+                <div style="font-size:0.85rem;color:var(--muted);line-height:1.5;">Beragam produk dan layanan digital dengan harga terjangkau untuk berbagai kebutuhan.</div>
+              </div>
+            </div>
+
+            <div class="glass-card" style="padding:var(--space-lg);display:flex;gap:14px;align-items:flex-start;">
+              <div style="width:24px;height:24px;border-radius:50%;background:rgba(52,211,153,0.2);color:#34d399;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:700;color:#fff;margin-bottom:2px;">Praktis & Terintegrasi</div>
+                <div style="font-size:0.85rem;color:var(--muted);line-height:1.5;">Nikmati akses produk digital dengan sistem order yang praktis dan terintegrasi.</div>
+              </div>
+            </div>
+
+            <div class="glass-card" style="padding:var(--space-lg);display:flex;gap:14px;align-items:flex-start;">
+              <div style="width:24px;height:24px;border-radius:50%;background:rgba(52,211,153,0.2);color:#34d399;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:700;color:#fff;margin-bottom:2px;">Katalog Digital Lengkap</div>
+                <div style="font-size:0.85rem;color:var(--muted);line-height:1.5;">Berbagai produk dan layanan digital tersedia dalam satu tempat dengan pilihan yang terus diperbarui.</div>
+              </div>
+            </div>
+
+            <div class="glass-card" style="padding:var(--space-lg);display:flex;gap:14px;align-items:flex-start;">
+              <div style="width:24px;height:24px;border-radius:50%;background:rgba(52,211,153,0.2);color:#34d399;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:700;color:#fff;margin-bottom:2px;">Jasa Digital Kreatif</div>
+                <div style="font-size:0.85rem;color:var(--muted);line-height:1.5;">Tersedia berbagai layanan digital kreatif untuk kebutuhan konten, desain, editing, dan kebutuhan online lainnya.</div>
+              </div>
+            </div>
+
+            <div class="glass-card" style="padding:var(--space-lg);display:flex;gap:14px;align-items:flex-start;">
+              <div style="width:24px;height:24px;border-radius:50%;background:rgba(52,211,153,0.2);color:#34d399;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:700;color:#fff;margin-bottom:2px;">Beragam Layanan Digital</div>
+                <div style="font-size:0.85rem;color:var(--muted);line-height:1.5;">Temukan berbagai layanan digital WARHEAD SHOP yang praktis, terpercaya, dan terus dikembangkan sesuai kebutuhan.</div>
+              </div>
+            </div>
+
+            <div class="glass-card" style="padding:var(--space-lg);display:flex;gap:14px;align-items:flex-start;">
+              <div style="width:24px;height:24px;border-radius:50%;background:rgba(52,211,153,0.2);color:#34d399;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:700;color:#fff;margin-bottom:2px;">Dukungan Ekosistem WARHEAD SHOP</div>
+                <div style="font-size:0.85rem;color:var(--muted);line-height:1.5;">Nikmati akses ke berbagai layanan digital, sistem pendukung, dan ekosistem WARHEAD SHOP untuk membantu mengembangkan aktivitas bisnis Anda.</div>
+              </div>
+            </div>
+
+            <div class="glass-card" style="padding:var(--space-lg);display:flex;gap:14px;align-items:flex-start;">
+              <div style="width:24px;height:24px;border-radius:50%;background:rgba(52,211,153,0.2);color:#34d399;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:700;color:#fff;margin-bottom:2px;">Akses Produk Lengkap</div>
+                <div style="font-size:0.85rem;color:var(--muted);line-height:1.5;">Akses berbagai produk dan layanan digital WARHEAD SHOP untuk memperluas pilihan penjualan kepada pelanggan.</div>
+              </div>
+            </div>
+
+            <div class="glass-card" style="padding:var(--space-lg);display:flex;gap:14px;align-items:flex-start;">
+              <div style="width:24px;height:24px;border-radius:50%;background:rgba(52,211,153,0.2);color:#34d399;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:700;color:#fff;margin-bottom:2px;">Sistem Otomatis 24/7</div>
+                <div style="font-size:0.85rem;color:var(--muted);line-height:1.5;">WARHEAD SHOP menghadirkan sistem otomatis untuk membantu proses pemesanan, pembayaran, dan layanan digital berjalan lebih cepat.</div>
+              </div>
+            </div>
+
+            <div class="glass-card" style="padding:var(--space-lg);display:flex;gap:14px;align-items:flex-start;">
+              <div style="width:24px;height:24px;border-radius:50%;background:rgba(52,211,153,0.2);color:#34d399;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:700;color:#fff;margin-bottom:2px;">Proses Cepat & Praktis</div>
+                <div style="font-size:0.85rem;color:var(--muted);line-height:1.5;">Nikmati proses pemesanan yang dirancang sederhana agar transaksi dapat dilakukan dengan cepat dan mudah.</div>
+              </div>
+            </div>
+
+            <div class="glass-card" style="padding:var(--space-lg);display:flex;gap:14px;align-items:flex-start;">
+              <div style="width:24px;height:24px;border-radius:50%;background:rgba(52,211,153,0.2);color:#34d399;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:700;color:#fff;margin-bottom:2px;">Teknologi & Otomatisasi</div>
+                <div style="font-size:0.85rem;color:var(--muted);line-height:1.5;">Mengutamakan teknologi dan sistem otomatis untuk membuat layanan digital lebih efisien, praktis, dan mudah diakses.</div>
+              </div>
+            </div>
+
+            <div class="glass-card" style="padding:var(--space-lg);display:flex;gap:14px;align-items:flex-start;">
+              <div style="width:24px;height:24px;border-radius:50%;background:rgba(52,211,153,0.2);color:#34d399;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:700;color:#fff;margin-bottom:2px;">Harga Kompetitif</div>
+                <div style="font-size:0.85rem;color:var(--muted);line-height:1.5;">Menawarkan berbagai produk digital dengan harga kompetitif dan pilihan layanan yang fleksibel sesuai kebutuhan.</div>
+              </div>
+            </div>
+
+            <div class="glass-card" style="padding:var(--space-lg);display:flex;gap:14px;align-items:flex-start;">
+              <div style="width:24px;height:24px;border-radius:50%;background:rgba(52,211,153,0.2);color:#34d399;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:700;color:#fff;margin-bottom:2px;">Dukungan & Pelayanan</div>
+                <div style="font-size:0.85rem;color:var(--muted);line-height:1.5;">Didukung layanan bantuan untuk memberikan pengalaman transaksi yang lebih aman, nyaman, dan terpercaya.</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 35+ Bonus & Fasilitas Spektakuler -->
+      <section class="section" style="padding-top:0;">
+        <div class="container">
+          <div class="section-head" data-aos="fade-up">
+            <span class="section-label">LAYANAN DIGITAL TERLENGKAP</span>
+            <h2 class="section-title">Produk & Fasilitas WARHEAD SHOP</h2>
+            <p class="section-desc">Nikmati berbagai produk, layanan, dan fasilitas digital WARHEAD SHOP yang dirancang untuk memenuhi kebutuhan digital dalam satu ekosistem.</p>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:var(--space-lg);" data-aos="fade-up">
+            
+            <!-- Category 1: Script Bot & Server -->
+            <div class="glass-liquid" style="padding:var(--space-xl);">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:var(--space-md);color:#22d3ee;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                <h3 style="font-size:1.15rem;font-weight:700;color:#fff;margin:0;">PRODUK & LAYANAN WARHEAD SHOP</h3>
+              </div>
+              <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;font-size:0.85rem;color:var(--text-secondary);">
+                <li style="display:flex;align-items:center;gap:8px;"><span style="color:#22d3ee;">✓</span> Panel Hosting Pterodactyl</li>
+                <li style="display:flex;align-items:center;gap:8px;"><span style="color:#22d3ee;">✓</span> Script Bot Whatsapp & Telegram</li>
+                <li style="display:flex;align-items:center;gap:8px;"><span style="color:#22d3ee;">✓</span> Script Website Auto Order 24/7</li>
+                <li style="display:flex;align-items:center;gap:8px;"><span style="color:#22d3ee;">✓</span> Sewa Bot & Sewa Website WARHEAD SHOP</li>
+                <li style="display:flex;align-items:center;gap:8px;"><span style="color:#22d3ee;">✓</span> Produk SMM Suntik Sosial Media</li>
+                <li style="display:flex;align-items:center;gap:8px;"><span style="color:#22d3ee;">✓</span> Nomor OTP Virtual All Country</li>
+                <li style="display:flex;align-items:center;gap:8px;"><span style="color:#22d3ee;">✓</span> Aplikasi Premium berbagai aplikasi</li>
+              </ul>
+            </div>
+
+            <!-- Category 2: Tutorial & Bimbingan -->
+            <div class="glass-liquid" style="padding:var(--space-xl);">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:var(--space-md);color:#e879f9;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <h3 style="font-size:1.15rem;font-weight:700;color:#fff;margin:0;">Katalog Produk WARHEAD SHOP</h3>
+              </div>
+              <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;font-size:0.85rem;color:var(--text-secondary);">
+                <li style="display:flex;align-items:center;gap:8px;"><span style="color:#e879f9;">✓</span> Panel Hosting</li>
+                <li style="display:flex;align-items:center;gap:8px;"><span style="color:#e879f9;">✓</span> Script Source</li>
+                <li style="display:flex;align-items:center;gap:8px;"><span style="color:#e879f9;">✓</span> Bot & Automation</li>
+                <li style="display:flex;align-items:center;gap:8px;"><span style="color:#e879f9;">✓</span> Nokos & OTP</li>
+                <li style="display:flex;align-items:center;gap:8px;"><span style="color:#e879f9;">✓</span> Premium & Account</li>
+                <li style="display:flex;align-items:center;gap:8px;"><span style="color:#e879f9;">✓</span> Game & Top Up</li>
+                <li style="display:flex;align-items:center;gap:8px;"><span style="color:#e879f9;">✓</span> Digital Service</li>
+              </ul>
+            </div>
+
+            <!-- Category 3: Preset & Editing Video HD -->
+            <div class="glass-liquid" style="padding:var(--space-xl);">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:var(--space-md);color:#34d399;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <h3 style="font-size:1.15rem;font-weight:700;color:#fff;margin:0;">Pterodacty Panel, Panel Hosting, Panel Bot</h3>
+              </div>
+              <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;font-size:0.85rem;color:var(--text-secondary);">
+                <li style="display:flex;align-items:center;gap:8px;"><span style="color:#34d399;">✓</span> Script Bot Whatsapp, Script Bot Telegram, Script Website Auto Order</li>
+                <li style="display:flex;align-items:center;gap:8px;"><span style="color:#34d399;">✓</span> Bot Whatsapp, Bot Telegram, Auto Order & Management</li>
+                <li style="display:flex;align-items:center;gap:8px;"><span style="color:#34d399;">✓</span> Nokos meliputi Nomor Virtual, OTP Whatsapp & Telegram serta berbagai aplikasi lain</li>
+                <li style="display:flex;align-items:center;gap:8px;"><span style="color:#34d399;">✓</span> Premium meliputi Aplikasi Premium, Akun Premium, Subscription</li>
+                <li style="display:flex;align-items:center;gap:8px;"><span style="color:#34d399;">✓</span> Digital Service meliputi SMM Suntik Sosial Media, Reaction Channel Whatsapp, Boost & Reaction Channel Telegram</li>
+                <li style="display:flex;align-items:center;gap:8px;"><span style="color:#34d399;">✓</span> Top Up All Game meliputi UC PUBGM, Diamond Mobile Legend, Diamond Free Fire, dll</li>
+              </ul>
+            </div>
+
+            <!-- Category 4: Stok APK & Materi JB Akun -->
+            <div class="glass-liquid" style="padding:var(--space-xl);">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:var(--space-md);color:#fbbf24;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                <h3 style="font-size:1.15rem;font-weight:700;color:#fff;margin:0;">Layanan Praktis 24/7</h3>
+              </div>
+              <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;font-size:0.85rem;color:var(--text-secondary);">
+                <li style="display:flex;align-items:center;gap:8px;"><span style="color:#fbbf24;">✓</span> Layanan Otomatis</li>
+                <li style="display:flex;align-items:center;gap:8px;"><span style="color:#fbbf24;">✓</span> Pembayaran AUTO QRIS otomatis</li>
+                <li style="display:flex;align-items:center;gap:8px;"><span style="color:#fbbf24;">✓</span> Order Proses Instant</li>
+                <li style="display:flex;align-items:center;gap:8px;"><span style="color:#fbbf24;">✓</span> Bot Terintegrasi</li>
+                <li style="display:flex;align-items:center;gap:8px;"><span style="color:#fbbf24;">✓</span> Website dan Sistem Digital</li>
+                <li style="display:flex;align-items:center;gap:8px;"><span style="color:#fbbf24;">✓</span> Promo & Flash sale dari WARHEAD SHOP</li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing & Promo Card -->
+      <section class="section" id="biaya" style="padding-top:0;">
+        <div class="container" style="max-width:680px;">
+          <div class="pricing-card glass-card" style="padding:var(--space-3xl);text-align:center;border:2px solid var(--primary);position:relative;overflow:hidden;border-radius:var(--radius-2xl);" data-aos="fade-up">
+            <div style="position:absolute;top:0;right:0;background:linear-gradient(135deg, #22d3ee, #c026d3);color:#ffffff;padding:6px 20px;font-size:0.75rem;font-weight:800;letter-spacing:1px;border-bottom-left-radius:12px;text-transform:uppercase;">
+              PROMO TERBATAS
+            </div>
+
+            <span class="hero-product-badge" style="margin-bottom:var(--space-md);">    Nikmati proses pemesanan yang praktis tanpa perlu menunggu proses manual dari admin.</span>
+            <h2 style="font-size:clamp(1.8rem, 4vw, 2.4rem);color:#fff;margin-bottom:6px;">    Bayar dengan mudah menggunakan QRIS dan nikmati proses pembayaran yang cepat serta praktis.</h2>
+            <p style="color:var(--muted);font-size:0.95rem;margin-bottom:var(--space-xl);">Lakukan pemesanan kapan saja tanpa terbatas jam operasional.</p>
+
+            <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:var(--space-md);">
+              <span style="font-size:1.4rem;color:var(--muted-2);text-decoration:line-through;font-weight:600;">Pesanan diproses dengan sistem yang dirancang agar lebih cepat dan efisien.</span>
+              <span style="font-size:clamp(2.5rem, 6vw, 3.5rem);font-weight:800;color:#22d3ee;font-family:var(--font-display);text-shadow:0 0 25px rgba(34,211,238,0.5);">Berbagai kebutuhan digital terhubung dalam satu ekosistem WARHEAD SHOP.</span>
+            </div>
+            <p style="color:#e879f9;font-weight:700;font-size:0.9rem;margin-bottom:var(--space-xl);">Temukan berbagai produk digital dalam satu katalog yang mudah diakses.</p>
+
+            <div style="text-align:left;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:var(--radius-lg);padding:var(--space-lg);margin-bottom:var(--space-xl);">
+              <div style="font-weight:700;color:#fff;margin-bottom:10px;font-size:0.9rem;">Dapatkan bantuan dan arahan ketika membutuhkan informasi atau mengalami kendala.:</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:0.85rem;color:var(--text-secondary);">
+                <div>✓Satu tempat untuk berbagai kebutuhan digital tanpa harus berpindah platform.</div>
+                <div>✓Sistem WARHEAD SHOP dirancang agar tetap dapat digunakan kapan pun dibutuhkan.</div>
+                <div>✓Alur pemesanan dibuat sederhana agar pengguna bisa langsung mendapatkan yang dibutuhkan.</div>
+                <div>✓Produk, pembayaran, bot, website, dan berbagai sistem WARHEAD saling terhubung.</div>
+                <div>✓Mengutamakan sistem yang cepat, praktis, dan mengikuti kebutuhan digital masa kini.</div>
+                <div>✓Produk dan sistem WARHEAD SHOP terus diperbarui untuk menghadirkan pengalaman yang lebih baik.</div>
+              </div>
+            </div>
+
+            <a href="https://wa.me/6285156766859?text=Halo%20admin%20WARHEAD%20SHOP,%20saya%20ingin%20melakukan%20pemesanan.%20Mohon%20informasikan%20produk%20yang%20tersedia." target="_blank" rel="noopener" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Order Sekarang via WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Syarat & Ketentuan -->
+      <section class="section" style="padding-top:0;">
+        <div class="container">
+          <div class="section-head" data-aos="fade-up">
+            <span class="section-label">INTEGRITAS & KEAMANAN</span>
+            <h2 class="section-title">Sistem Terpercaya & Transaksi Transparan</h2>
+            <p class="section-desc">Nikmati pengalaman bertransaksi dengan sistem WARHEAD SHOP yang dirancang untuk memberikan proses yang praktis, transparan, dan nyaman.</p>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:var(--space-md);" data-aos="fade-up">
+            <div class="glass-card" style="padding:var(--space-lg);display:flex;gap:12px;align-items:flex-start;">
+              <div style="font-weight:800;color:#22d3ee;font-size:1.1rem;">01</div>
+              <div style="font-size:0.9rem;color:var(--text-secondary);line-height:1.6;">Gunakan informasi yang benar dan sesuai saat melakukan pemesanan atau transaksi.</div>
+            </div>
+            <div class="glass-card" style="padding:var(--space-lg);display:flex;gap:12px;align-items:flex-start;">
+              <div style="font-weight:800;color:#22d3ee;font-size:1.1rem;">02</div>
+              <div style="font-size:0.9rem;color:var(--text-secondary);line-height:1.6;">Pastikan produk, jumlah, dan detail pesanan sudah sesuai sebelum melakukan pembayaran.</div>
+            </div>
+            <div class="glass-card" style="padding:var(--space-lg);display:flex;gap:12px;align-items:flex-start;">
+              <div style="font-weight:800;color:#22d3ee;font-size:1.1rem;">03</div>
+              <div style="font-size:0.9rem;color:var(--text-secondary);line-height:1.6;">Simpan bukti transaksi dan informasi pesanan untuk memudahkan proses pengecekan jika diperlukan.</div>
+            </div>
+            <div class="glass-card" style="padding:var(--space-lg);display:flex;gap:12px;align-items:flex-start;">
+              <div style="font-weight:800;color:#22d3ee;font-size:1.1rem;">04</div>
+              <div style="font-size:0.9rem;color:var(--text-secondary);line-height:1.6;">Dilarang menggunakan sistem WARHEAD SHOP untuk aktivitas ilegal, penipuan, atau tindakan yang merugikan pihak lain.</div>
+            </div>
+            <div class="glass-card" style="padding:var(--space-lg);display:flex;gap:12px;align-items:flex-start;">
+              <div style="font-weight:800;color:#22d3ee;font-size:1.1rem;">05</div>
+              <div style="font-size:0.9rem;color:var(--text-secondary);line-height:1.6;">Jika mengalami kendala atau memiliki pertanyaan, hubungi admin WARHEAD SHOP melalui kontak resmi.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ═══ 4. CARA DAFTAR CEPAT / CTA SECTION ═══ -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="cta-glow-card" data-aos="fade-up">
+          <span class="hero-product-badge" style="margin-bottom:var(--space-sm);">PROSES CEPAT & SISTEM OTOMATIS</span>
+          <h2 style="font-size:var(--text-3xl);margin-bottom:var(--space-sm);color:#fff;">Semua kebutuhan digital ada dalam satu tempat</h2>
+          <p style="font-size:1rem;color:var(--muted);margin-bottom:var(--space-xl);max-width:580px;margin-inline:auto;">
+            WARHEAD SHOP menyediakan berbagai kebutuhan digital dengan sistem yang praktis, katalog lengkap, dan dukungan yang siap membantu ketika dibutuhkan.
+          </p>
+
+          <div style="display:flex;gap:var(--space-md);justify-content:center;flex-wrap:wrap;">
+            <a href="Halo%20Admin%20WARHEAD%20SHOP,%20saya%20ingin%20bertanya%20mengenai%20produk%20dan%20layanan%20WARHEAD%20SHOP?" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Order via WhatsApp (6285156766859)
+            </a>
+            <a href="kontak.html" class="btn btn-ghost btn-lg">
+              Konsultasi Lainnya
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="mainFooter" class="footer"></footer>
+
+  <!-- Scripts -->
+  <script src="setting.js?v=limitbotrename2026"></script>
+    <script src="settings.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/liquid-canvas.js"></script>
+</body>
+</html>

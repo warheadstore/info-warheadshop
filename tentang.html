@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tentang Ramadani Muhammad & Ekosistem WARHEAD SHOP</title>
+  <meta name="description" content="Profil lengkap Ramadani Muhammad, Developer dan Founder platform ekosistem digital WARHEAD SHOP (WARHEAD SHOP).">
+  <meta name="author" content="Ramadani Muhammad">
+  <meta name="keywords" content="Ramadani Muhammad, WARHEAD SHOP, Founder WARHEAD SHOP, Owner Warhead Shop, Developer WARHEAD SHOP, Profil Ramadani Muhammad, WARHEAD SHOP, Solo Developer Indonesia">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://info.warhead1.shoptentang.html">
+  <link rel="icon" type="image/png" href="assets/img/logo-utama.png">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://info.warhead1.shoptentang.html">
+  <meta property="og:title" content="Tentang Ramadani Muhammad — Founder WARHEAD SHOP">
+  <meta property="og:description" content="Profil lengkap Ramadani Muhammad, Developer dan Pendiri Ekosistem Digital WARHEAD SHOP.">
+  <meta property="og:image" content="https://info.warhead1.shopassets/img/logo.png">
+
+  <!-- Schema.org AboutPage & Person JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Ramadani Muhammad",
+      "alternateName": ["Ramadani", "Owner WARHEAD SHOP", "Warhead Shop Founder"],
+      "jobTitle": "Founder & Lead Software Engineer",
+      "image": "https://info.warhead1.shopassets/img/logo.png",
+      "description": "Founder dan Developer di balik ekosistem digital WARHEAD SHOP.",
+      "sameAs": [
+        "https://www.instagram.com/muhammad_ramadani86",
+        "https://t.me/muhammad_ramadani86",
+        "https://youtube.com/@mrwarhead_danimuhammad",
+        "https://tiktok.com/@muhammad_ramadani86",
+        "https://facebook.com/ramadanimuhammad86"
+      ]
+    }
+  }
+  </script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+</head>
+<body>
+  <!-- Loader with Self-Drawing YNA Logo & Percentage Counter -->
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <div class="loader-svg-wrap">
+        <svg class="loader-svg" viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="loaderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#22d3ee"/>
+              <stop offset="50%" stop-color="#c026d3"/>
+              <stop offset="100%" stop-color="#e879f9"/>
+            </linearGradient>
+            <filter id="loaderGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feComposite in="SourceGraphic" in2="blur" operator="over" />
+            </filter>
+          </defs>
+          <circle class="loader-orbit" cx="100" cy="100" r="88" fill="none" stroke="rgba(192,38,211,0.25)" stroke-width="2" stroke-dasharray="8 6"/>
+          <polygon class="loader-star-draw" points="100,18 124,62 174,62 136,98 152,148 100,118 48,148 64,98 26,62 76,62" fill="none" stroke="url(#loaderGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#loaderGlow)"/>
+          <polygon class="loader-hex-draw" points="100,34 150,62 150,122 100,150 50,122 50,62" fill="none" stroke="rgba(34,211,238,0.7)" stroke-width="2" stroke-linecap="round"/>
+          <path class="loader-text-draw" d="M82,82 L94,100 L94,118 M106,82 L94,100 M110,118 L110,82 L122,118 L122,82" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="loader-brand-title">WARHEAD SHOP</div>
+      <div class="loader-tagline">WARHEAD Digital Platform</div>
+      <div class="loader-progress-wrap">
+        <div class="loader-bar"><div class="loader-bar-fill" id="loaderBarFill"></div></div>
+        <span class="loader-percent" id="loaderPercent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Background layers with Motion Video & Cyber Grid -->
+  <div class="bg-video-wrap">
+    <video autoplay muted loop playsinline poster="assets/img/banner.png">
+      <source src="assets/img/yna.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="bg-aurora-motion"></div>
+  <div class="bg-motion-grid"></div>
+  <div class="bg-overlay"></div>
+  <div class="bg-grid"></div>
+  <div class="bg-grain"></div>
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+  <canvas id="liquidCanvas" style="position:fixed;inset:0;z-index:0;pointer-events:none;"></canvas>
+  <div id="mouseGlow" class="mouse-glow"></div>
+
+  <!-- Navbar -->
+  <header id="mainHeader" class="header">
+    <nav class="header-inner container" aria-label="Navigasi Utama">
+      <a href="index.html" class="header-brand">
+        <img src="assets/img/logo-utama.png" onerror="this.src='assets/img/logo.png'" alt="WARHEAD SHOP" class="header-logo">
+        <span class="header-title">WARHEAD SHOP</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <div id="navLinks" class="nav-links">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="produk.html" class="nav-link">Produk</a>
+        
+        <!-- Ekosistem Mega Dropdown -->
+        <div class="nav-dropdown">
+          <a href="produk.html#ekosistem" class="nav-dropdown-trigger">
+            Ekosistem
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+          <div class="dropdown-menu">
+            <div class="dropdown-header-title">9 Platform Ekosistem Digital</div>
+            <div class="dropdown-grid">
+              <a href="https://tools.warhead1.shop" target="_blank" rel="noopener noreferrer" class="dropdown-item">
+                <img src="assets/img/eco/web-info.png" alt="Tools Warhead Shop">
+                <div>
+                  <span class="dropdown-item-title">Tools Warhead Shop</span>
+                  <span class="dropdown-item-desc">Platform berbagai tools digital</span>
+                </div>
+              </a>
+              
+              <a href="yna-prem.html" class="dropdown-item">
+                <img src="assets/img/logo-yna-prem.png" alt="WARHEAD PREM">
+                <div>
+                  <span class="dropdown-item-title">WARHEAD PREM</span>
+                  <span class="dropdown-item-desc">Dashboard Reseller Digital</span>
+                </div>
+              </a>
+              <a href="yna-apk-prem.html" class="dropdown-item">
+                <img src="assets/img/logo-yna-apk-prem.png" alt="WARHEAD APK PREM">
+                <div>
+                  <span class="dropdown-item-title">WARHEAD APK PREM</span>
+                  <span class="dropdown-item-desc">Reseller APK & Bot Auto</span>
+                </div>
+              </a>
+              <a href="yna-panel.html" class="dropdown-item">
+                <img src="assets/img/logo-yna-panel.png" alt="WARHEAD PANEL">
+                <div>
+                  <span class="dropdown-item-title">WARHEAD PANEL</span>
+                  <span class="dropdown-item-desc">Panel Hosting Pterodactyl</span>
+                </div>
+              </a>
+              <a href="yna-tourl.html" class="dropdown-item">
+                <img src="assets/img/logo-yna-tourl.png" alt="WARHEAD TOURL">
+                <div>
+                  <span class="dropdown-item-title">WARHEAD TOURL</span>
+                  <span class="dropdown-item-desc">Image Hosting & Shortlink</span>
+                </div>
+              </a>
+              <a href="yna-pay.html" class="dropdown-item">
+                <img src="assets/img/logo-yna-pay.png" alt="WARHEAD PAY">
+                <div>
+                  <span class="dropdown-item-title">WARHEAD PAY</span>
+                  <span class="dropdown-item-desc">Payment Gateway QRIS</span>
+                </div>
+              </a>
+              <a href="yna-convert.html" class="dropdown-item">
+                <img src="assets/img/logo-yna-convert.png" alt="WARHEAD CONVERT">
+                <div>
+                  <span class="dropdown-item-title">WARHEAD CONVERT</span>
+                  <span class="dropdown-item-desc">Kompresi & Konversi File</span>
+                </div>
+              </a>
+              <a href="yna-tools.html" class="dropdown-item">
+                <img src="assets/img/logo-yna-tools.png" alt="WARHEAD TOOLS">
+                <div>
+                  <span class="dropdown-item-title">WARHEAD TOOLS</span>
+                  <span class="dropdown-item-desc">Editing & Web Utility</span>
+                </div>
+              </a>
+              <a href="yna-ai.html" class="dropdown-item">
+                <img src="assets/img/logo-yna-ai.png" alt="WARHEAD AI">
+                <div>
+                  <span class="dropdown-item-title">WARHEAD AI</span>
+                  <span class="dropdown-item-desc">Asisten AI Cerdas</span>
+                </div>
+              </a>
+              <a href="yna-administration.html" class="dropdown-item" style="grid-column: span 2;">
+                <img src="assets/img/logo-yna-administration.png" alt="WARHEAD ADMINISTRATION">
+                <div>
+                  <span class="dropdown-item-title">WARHEAD ADMINISTRATION</span>
+                  <span class="dropdown-item-desc">Legalitas, Kebijakan Privasi & Syarat Layanan</span>
+                </div>
+              </a>
+            </div>
+            <div class="dropdown-footer-links">
+              <a href="order.html" class="dropdown-quick-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+                Cara Order
+              </a>
+              <a href="payment.html" class="dropdown-quick-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
+                Metode Pembayaran
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="order.html" class="nav-link">Cara Order</a>
+        <a href="payment.html" class="nav-link">Pembayaran</a>
+        <a href="partner.html" class="nav-link">Layanan</a>
+        <a href="faq.html" class="nav-link">FAQ</a>
+        <a href="kontak.html" class="nav-link">Kontak</a>
+        <a href="tentang.html" class="nav-link active">Tentang</a>
+      </div>
+
+      <div class="header-actions">
+        <a href="https://wa.me/6285156766859?text=Halo%20Admin%20Warhead%20Shop,%20saya%20mau%20tanya" target="_blank" rel="noopener" class="nav-cta-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <span>Chat Admin</span>
+        </a>
+        <button id="menuToggle" class="menu-toggle" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile drawer -->
+  <aside id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <div class="drawer-inner">
+      <div class="drawer-header">
+        <a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+          <img src="assets/img/logo-utama.png" onerror="this.src='assets/img/logo.png'" alt="WARHEAD SHOP" class="drawer-logo">
+          <span style="font-family:var(--font-display);font-weight:700;font-size:1.1rem;color:#fff;">WARHEAD SHOP</span>
+        </a>
+        <button id="drawerClose" class="drawer-close" aria-label="Tutup menu">&times;</button>
+      </div>
+      <nav id="drawerNav" class="drawer-nav">
+        <div class="drawer-section">
+          <div class="drawer-section-title">Menu Utama</div>
+          <div class="drawer-list">
+            <a href="index.html" class="drawer-link-item"><span>Beranda</span></a>
+            <a href="produk.html" class="drawer-link-item"><span>Produk & Jasa</span><span class="drawer-link-badge">Katalog</span></a>
+            <a href="partner.html" class="drawer-link-item"><span>Program Partner</span><span class="drawer-link-badge" style="color:var(--warning)">VIP</span></a>
+            <a href="faq.html" class="drawer-link-item"><span>FAQ & Informasi</span></a>
+            <a href="kontak.html" class="drawer-link-item"><span>Kontak Admin</span></a>
+            <a href="tentang.html" class="drawer-link-item active"><span>Tentang WARHEAD SHOP</span></a>
+          </div>
+        </div>
+        <div class="drawer-section">
+          <div class="drawer-section-title">9 Ekosistem Digital</div>
+          <div class="drawer-list">
+            <a href="https://tools.warhead1.shop" target="_blank" rel="noopener noreferrer" class="drawer-link-item"><img src="assets/img/eco/web-info.png" alt="Tools Warhead Shop" style="width:20px;height:20px;border-radius:4px;"><span>Tools Warhead Shop</span><span class="drawer-link-badge">Tools</span></a>
+            <a href="yna-prem.html" class="drawer-link-item"><img src="assets/img/logo-yna-prem.png" alt="WARHEAD PREM" style="width:20px;height:20px;border-radius:4px;"><span>WARHEAD PREM</span><span class="drawer-link-badge">Reseller</span></a>
+            <a href="yna-apk-prem.html" class="drawer-link-item"><img src="assets/img/logo-yna-apk-prem.png" alt="WARHEAD APK PREM" style="width:20px;height:20px;border-radius:4px;"><span>WARHEAD APK PREM</span><span class="drawer-link-badge">Bot Auto</span></a>
+            <a href="yna-panel.html" class="drawer-link-item"><img src="assets/img/logo-yna-panel.png" alt="WARHEAD PANEL" style="width:20px;height:20px;border-radius:4px;"><span>WARHEAD PANEL</span><span class="drawer-link-badge">Hosting</span></a>
+            <a href="yna-tourl.html" class="drawer-link-item"><img src="assets/img/logo-yna-tourl.png" alt="WARHEAD TOURL" style="width:20px;height:20px;border-radius:4px;"><span>WARHEAD TOURL</span><span class="drawer-link-badge">Image URL</span></a>
+            <a href="yna-pay.html" class="drawer-link-item"><img src="assets/img/logo-yna-pay.png" alt="WARHEAD PAY" style="width:20px;height:20px;border-radius:4px;"><span>WARHEAD PAY</span><span class="drawer-link-badge">QRIS</span></a>
+            <a href="yna-convert.html" class="drawer-link-item"><img src="assets/img/logo-yna-convert.png" alt="WARHEAD CONVERT" style="width:20px;height:20px;border-radius:4px;"><span>WARHEAD CONVERT</span><span class="drawer-link-badge">Tools</span></a>
+            <a href="yna-tools.html" class="drawer-link-item"><span>WARHEAD TOOLS</span></a>
+            <a href="yna-ai.html" class="drawer-link-item"><span>WARHEAD AI</span></a>
+            <a href="yna-administration.html" class="drawer-link-item"><span>WARHEAD ADMINISTRATION</span></a>
+          </div>
+        </div>
+        <div class="drawer-section">
+          <div class="drawer-section-title">Panduan & Order</div>
+          <div class="drawer-list">
+            <a href="order.html" class="drawer-link-item"><span>Cara Order</span></a>
+            <a href="payment.html" class="drawer-link-item"><span>Metode Pembayaran</span></a>
+          </div>
+        </div>
+      </nav>
+      <div id="drawerSocial" class="drawer-social"></div>
+    </div>
+  </aside>
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+
+  <main>
+    <!-- ═══ HERO SECTION TENTANG ═══ -->
+    <section class="product-hero-wrap">
+      <div class="container">
+        <div class="hero-product-badge" data-aos="fade-down">
+          <span class="live-dot"></span>
+          WARHEAD SHOP Digital Ecosystem
+        </div>
+        <h1 class="hero-title" style="font-size:clamp(2.4rem, 5vw, 3.8rem);margin-bottom:var(--space-sm);" data-aos="fade-up">
+          TENTANG WARHEAD SHOP
+        </h1>
+        <p class="hero-subtitle" style="max-width:620px;margin:0 auto var(--space-xl);color:var(--muted);font-size:1.05rem;line-height:1.7;" data-aos="fade-up" data-aos-delay="100">
+          Mengenal visi, filosofi inovasi, dan profil Developer di balik ekosistem teknologi mandiri WARHEAD SHOP.
+        </p>
+      </div>
+    </section>
+
+    <!-- ═══ FOUNDER HOLOGRAPHIC 3D IDENTITY CARD ═══ -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="founder-profile-grid" data-aos="fade-up">
+          
+          <!-- Holographic 3D Interactive Card (Sized perfectly) -->
+          <div class="founder-holo-stage" data-tilt>
+            <div class="founder-holo-card" title="Klik untuk memicu Biometric Laser Scan">
+              <div class="hud-corner hud-corner-tl"></div>
+              <div class="hud-corner hud-corner-tr"></div>
+              <div class="hud-corner hud-corner-bl"></div>
+              <div class="hud-corner hud-corner-br"></div>
+              
+              <div class="avatar-scan-line"></div>
+              <div class="biometric-overlay"></div>
+              
+              <img src="assets/img/logo.png" alt="Ramadani Muhammad" class="founder-img">
+              
+              <div class="hud-status-tag">
+                <span class="hud-pulse-dot"></span>
+                FOUNDER // VERIFIED
+              </div>
+            </div>
+            <div class="scan-hint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              Klik foto untuk scan biometrik
+            </div>
+          </div>
+
+          <!-- Founder Bio & Story -->
+          <div>
+            <div style="display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:var(--radius-full);background:rgba(34,211,238,0.1);border:1px solid rgba(34,211,238,0.3);color:#22d3ee;font-size:0.75rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:var(--space-sm);">
+              DEVELOPER & FOUNDER WARHEAD SHOP
+            </div>
+            <h2 style="font-size:clamp(1.8rem, 3.5vw, 2.5rem);color:#ffffff;font-weight:700;margin-bottom:4px;">
+              Ramadani Muhammad
+            </h2>
+            <p style="font-size:0.95rem;color:var(--accent);font-weight:600;margin-bottom:var(--space-md);">
+              Alias: Ramadani / Founder & System Architect
+            </p>
+            <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:var(--space-lg);font-size:0.95rem;">
+              Solo developer dan pendiri tunggal di balik seluruh ekosistem teknologi secara end-to-end <strong>WARHEAD SHOP</strong>. Secara independen merancang arsitektur perangkat lunak, mengembangkan bot otomatisasi Telegram/WhatsApp, mengelola infrastruktur panel hosting Pterodactyl, mengelola script bot Whatsapp & Telegram, Open sewa bot Whatsapp dan sewa Website, SMM Suntik Sosial Media, Boost & Reaction Channel Whatsapp & Telegram, Nokos OTP Virtual All Country, serta berbagai solusi digital WARHEAD SHOP. Seluruh sistem dikembangkan dan dikelola secara mandiri dengan mengutamakan keamanan, stabilitas, skalabilitas, dan keandalan layanan 24/7 sejak tahun 2020.
+            </p>
+
+            <!-- Role / Skill Cyber Tags -->
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:var(--space-xl);">
+              <span style="padding:6px 14px;border-radius:var(--radius-full);background:rgba(192,38,211,0.12);border:1px solid rgba(192,38,211,0.35);color:#e879f9;font-size:0.8rem;font-weight:600;">Solo Developer</span>
+              <span style="padding:6px 14px;border-radius:var(--radius-full);background:rgba(34,211,238,0.12);border:1px solid rgba(34,211,238,0.35);color:#22d3ee;font-size:0.8rem;font-weight:600;">System Architect</span>
+              <span style="padding:6px 14px;border-radius:var(--radius-full);background:rgba(129,140,248,0.12);border:1px solid rgba(129,140,248,0.35);color:#818cf8;font-size:0.8rem;font-weight:600;">Bot Engineer</span>
+              <span style="padding:6px 14px;border-radius:var(--radius-full);background:rgba(52,211,153,0.12);border:1px solid rgba(52,211,153,0.35);color:#34d399;font-size:0.8rem;font-weight:600;">Payment Gateway API</span>
+              <span style="padding:6px 14px;border-radius:var(--radius-full);background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.35);color:#fbbf24;font-size:0.8rem;font-weight:600;">Server DevOps</span>
+            </div>
+
+            <!-- Quick Contacts Row -->
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <a href="https://wa.me/6285156766859?text=Halo%20%Admin%20Ramadani,%20saya%20tertarik%20dengan%20ekosistem%20WARHEAD%20SHOP" target="_blank" rel="noopener" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Hubungi Founder
+              </a>
+              <a href="kontak.html" class="btn btn-ghost">
+                Saluran Sosial Media
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ FILOSOFI: WARHEAD = WARHEAD SHOP ═══ -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="section-head" data-aos="fade-up">
+          <span class="section-label">FILOSOFI & VISI</span>
+          <h2 class="section-title">Arti di Balik "WARHEAD SHOP"</h2>
+          <p class="section-desc">Melahirkan era baru dalam industri layanan digital yang transparan, cepat, dan terjangkau</p>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));gap:var(--space-xl);" data-aos="fade-up">
+          <div class="glass-liquid" style="padding:var(--space-2xl);">
+            <div style="width:48px;height:48px;border-radius:14px;background:rgba(192,38,211,0.15);border:1px solid rgba(192,38,211,0.4);display:flex;align-items:center;justify-content:center;color:#e879f9;margin-bottom:var(--space-lg);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <h3 style="font-size:1.3rem;font-weight:700;color:#fff;margin-bottom:8px;">Menghasilkan Era Baru</h3>
+            <p style="color:var(--text-secondary);line-height:1.7;font-size:0.9rem;">
+              <strong>WARHEAD SHOP</strong> merupakan ekosistem teknologi digital yang dibangun untuk menghadirkan solusi praktis, otomatis, dan terpercaya bagi kebutuhan digital. Berkomitmen menghadirkan inovasi melalui layanan, sistem otomasi, dan teknologi yang membantu pengguna mengelola kebutuhan bisnis digital secara lebih efisien dan terintegrasi.
+            </p>
+          </div>
+
+          <div class="glass-liquid" style="padding:var(--space-2xl);">
+            <div style="width:48px;height:48px;border-radius:14px;background:rgba(34,211,238,0.15);border:1px solid rgba(34,211,238,0.4);display:flex;align-items:center;justify-content:center;color:#22d3ee;margin-bottom:var(--space-lg);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <h3 style="font-size:1.3rem;font-weight:700;color:#fff;margin-bottom:8px;">Ekosistem Mandiri</h3>
+            <p style="color:var(--text-secondary);line-height:1.7;font-size:0.9rem;">
+              Seluruh platform dalam ekosistem WARHEAD SHOP dikembangkan dan dikelola secara mandiri dengan fokus pada fleksibilitas, efisiensi, serta kontrol penuh terhadap sistem. Infrastruktur dirancang untuk menjaga stabilitas layanan, mempercepat respons, dan memberikan perlindungan terhadap data pengguna dengan standar keamanan yang terus ditingkatkan.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 6 PILAR UTAMA ═══ -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="section-head" data-aos="fade-up">
+          <span class="section-label">KEUNGGULAN UTAMA</span>
+          <h2 class="section-title">Pilar Ekosistem WARHEAD SHOP</h2>
+          <p class="section-desc">Standar kualitas dan keamanan yang menjadi fondasi dalam setiap sistem, layanan, dan teknologi yang dikembangkan.</p>
+        </div>
+
+        <div class="grid-3" data-aos="fade-up">
+          <div class="glass-card" style="padding:var(--space-xl);">
+            <div style="color:#22d3ee;margin-bottom:var(--space-md);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <h3 style="font-size:1.15rem;font-weight:700;margin-bottom:6px;color:#fff;">Keamanan Maksimal</h3>
+            <p style="font-size:0.85rem;color:var(--muted);line-height:1.6;">Perlindungan data dan transaksi dengan menerapkan praktik keamanan berlapis, validasi sistem, serta enkripsi end-to-end pada setiap transaksi dan proteksi akun terverifikasi tanpa risiko kebocoran data.</p>
+          </div>
+
+          <div class="glass-card" style="padding:var(--space-xl);">
+            <div style="color:#fbbf24;margin-bottom:var(--space-md);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+            <h3 style="font-size:1.15rem;font-weight:700;margin-bottom:6px;color:#fff;">Proses Otomatis & Performa Stabil</h3>
+            <p style="font-size:0.85rem;color:var(--muted);line-height:1.6;">Infrastruktur dirancang untuk memberikan respons yang cepat, stabil, dan konsisten sehingga layanan tetap dapat digunakan secara optimal.</p>
+          </div>
+
+          <div class="glass-card" style="padding:var(--space-xl);">
+            <div style="color:#e879f9;margin-bottom:var(--space-md);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+            <h3 style="font-size:1.15rem;font-weight:700;margin-bottom:6px;color:#fff;">Otomasi Terintegrasi</h3>
+            <p style="font-size:0.85rem;color:var(--muted);line-height:1.6;">Sistem otomasi yang terintegrasi untuk mempercepat proses, mengurangi pekerjaan manual, dan meningkatkan efisiensi operasional.</p>
+          </div>
+
+          <div class="glass-card" style="padding:var(--space-xl);">
+            <div style="color:#34d399;margin-bottom:var(--space-md);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+            <h3 style="font-size:1.15rem;font-weight:700;margin-bottom:6px;color:#fff;">Skalabilitas</h3>
+            <p style="font-size:0.85rem;color:var(--muted);line-height:1.6;">Arsitektur sistem yang fleksibel dan dapat dikembangkan mengikuti pertumbuhan kebutuhan layanan, pengguna, serta ekosistem WARHEAD SHOP.</p>
+          </div>
+
+          <div class="glass-card" style="padding:var(--space-xl);">
+            <div style="color:#818cf8;margin-bottom:var(--space-md);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+            <h3 style="font-size:1.15rem;font-weight:700;margin-bottom:6px;color:#fff;">Layanan Otomatis Keandalan 24/7</h3>
+            <p style="font-size:0.85rem;color:var(--muted);line-height:1.6;">Layanan Warhead Shop dirancang untuk beroperasi secara berkelanjutan 24/7 dengan pemantauan dan pengelolan infrastruktur yang mendukung ketersediaan sistem.</p>
+          </div>
+
+          <div class="glass-card" style="padding:var(--space-xl);">
+            <div style="color:#f472b6;margin-bottom:var(--space-md);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
+            <h3 style="font-size:1.15rem;font-weight:700;margin-bottom:6px;color:#fff;">Inovasi Berkelanjutan</h3>
+            <p style="font-size:0.85rem;color:var(--muted);line-height:1.6;">Pengembangan fitur-fitur baru dan pembaruan sistem secara berkala mengikuti tren teknologi, setiap sistem terus dievaluasi dan dikembangkan untuk meningkatkan fitur, keamanan, performa, serta kualitas pengalaman pengguna.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ STATS ROW ═══ -->
+    <section class="section-sm" style="padding-top:0;">
+      <div class="container">
+        <div class="stats-grid" data-aos="fade-up">
+          <div class="stat-card-v2">
+            <div class="stat-value" data-count-to="5729" data-count-suffix="+">0</div>
+            <div class="stat-label">Member Aktif</div>
+          </div>
+          <div class="stat-card-v2">
+            <div class="stat-value" data-count-to="11000" data-count-suffix="+">0</div>
+            <div class="stat-label">Transaksi Sukses</div>
+          </div>
+          <div class="stat-card-v2">
+            <div class="stat-value" data-count-to="99" data-count-suffix="%">0</div>
+            <div class="stat-label">Kepuasan Pelanggan</div>
+          </div>
+          <div class="stat-card-v2">
+            <div class="stat-value" data-count-to="3" data-count-suffix="+ Tahun">0</div>
+            <div class="stat-label">Pengalaman</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CTA SECTION ═══ -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="cta-glow-card" data-aos="fade-up">
+          <h2 style="font-size:var(--text-3xl);margin-bottom:var(--space-md);position:relative;z-index:1;">Mari gunakan layanan WARHEAD SHOP</h2>
+          <p style="font-size:var(--text-lg);color:var(--muted);margin-bottom:var(--space-xl);max-width:560px;margin-inline:auto;position:relative;z-index:1;">
+            Manfaatkan berbagai layanan dan infrastruktur digital WARHEAD SHOP untuk mendukung kebutuhan digital anda dengan proses yang praktif, cepat, dan berintegrasi.
+          </p>
+          <div style="display:flex;gap:var(--space-md);justify-content:center;flex-wrap:wrap;position:relative;z-index:1;">
+            <a href="https://wa.me/6285156766859?text=Halo%20Admin%20Ramadani,%20saya%20ingin%20bertanya%20tentang%20ekosistem%20WARHEAD%20SHOP" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Konsultasi WhatsApp
+            </a>
+            <a href="partner.html" class="btn btn-ghost btn-lg">
+              Program Partner Warhead Shop
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="mainFooter" class="footer"></footer>
+
+  <!-- Scripts -->
+  <script src="setting.js?v=limitbotrename2026"></script>
+    <script src="settings.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/liquid-canvas.js"></script>
+</body>
+</html>

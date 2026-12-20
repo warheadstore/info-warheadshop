@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metode Pembayaran Resmi — WARHEAD SHOP</title>
+  <meta name="description" content="Pilihan metode pembayaran resmi WARHEAD SHOP dengan dukungan QRIS dan berbagai metode pembayaran digital untuk transaksi yang cepat, aman, dan praktis.">
+  <link rel="icon" type="image/png" href="assets/img/logo-utama.png">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <style>
+    .qris-box-wrap {
+      background: rgba(14, 10, 30, 0.8);
+      border: 2px solid rgba(34, 211, 238, 0.4);
+      border-radius: var(--radius-2xl);
+      padding: var(--space-2xl);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 35px rgba(34, 211, 238, 0.15);
+    }
+    .qris-img-frame {
+      max-width: 260px;
+      margin: 0 auto var(--space-lg);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      background: #ffffff;
+      padding: 8px;
+      position: relative;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+    }
+    .qris-img-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius-sm);
+    }
+    .payment-copy-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .payment-copy-btn:hover {
+      background: rgba(34, 211, 238, 0.25);
+      border-color: #22d3ee;
+      color: #22d3ee;
+      box-shadow: 0 0 15px rgba(34, 211, 238, 0.3);
+    }
+    .form-input-cyber {
+      width: 100%;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+    .form-input-cyber:focus {
+      border-color: #22d3ee;
+      background: rgba(34, 211, 238, 0.05);
+      box-shadow: 0 0 15px rgba(34, 211, 238, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <!-- Loader with Self-Drawing YNA Logo & Percentage Counter -->
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <div class="loader-svg-wrap">
+        <svg class="loader-svg" viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="loaderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#22d3ee"/>
+              <stop offset="50%" stop-color="#c026d3"/>
+              <stop offset="100%" stop-color="#e879f9"/>
+            </linearGradient>
+            <filter id="loaderGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feComposite in="SourceGraphic" in2="blur" operator="over" />
+            </filter>
+          </defs>
+          <circle class="loader-orbit" cx="100" cy="100" r="88" fill="none" stroke="rgba(192,38,211,0.25)" stroke-width="2" stroke-dasharray="8 6"/>
+          <polygon class="loader-star-draw" points="100,18 124,62 174,62 136,98 152,148 100,118 48,148 64,98 26,62 76,62" fill="none" stroke="url(#loaderGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#loaderGlow)"/>
+          <polygon class="loader-hex-draw" points="100,34 150,62 150,122 100,150 50,122 50,62" fill="none" stroke="rgba(34,211,238,0.7)" stroke-width="2" stroke-linecap="round"/>
+          <path class="loader-text-draw" d="M82,82 L94,100 L94,118 M106,82 L94,100 M110,118 L110,82 L122,118 L122,82" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="loader-brand-title">WARHEAD SHOP</div>
+      <div class="loader-tagline">WARHEAD Digital Platform</div>
+      <div class="loader-progress-wrap">
+        <div class="loader-bar"><div class="loader-bar-fill" id="loaderBarFill"></div></div>
+        <span class="loader-percent" id="loaderPercent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Background layers with Motion Video & Cyber Grid -->
+  <div class="bg-video-wrap">
+    <video autoplay muted loop playsinline poster="assets/img/banner.png">
+      <source src="assets/img/yna.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="bg-aurora-motion"></div>
+  <div class="bg-motion-grid"></div>
+  <div class="bg-overlay"></div>
+  <div class="bg-grid"></div>
+  <div class="bg-grain"></div>
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+  <canvas id="liquidCanvas" style="position:fixed;inset:0;z-index:0;pointer-events:none;"></canvas>
+  <div id="mouseGlow" class="mouse-glow"></div>
+
+  <!-- Navbar -->
+  <header id="mainHeader" class="header">
+    <nav class="header-inner container" aria-label="Navigasi Utama">
+      <a href="index.html" class="header-brand">
+        <img src="assets/img/logo-utama.png" onerror="this.src='assets/img/logo.png'" alt="WARHEAD SHOP" class="header-logo">
+        <span class="header-title">WARHEAD SHOP</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <div id="navLinks" class="nav-links">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="produk.html" class="nav-link">Produk</a>
+        
+        <!-- Ekosistem Mega Dropdown -->
+        <div class="nav-dropdown">
+          <a href="produk.html#ekosistem" class="nav-dropdown-trigger">
+            Ekosistem
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+          <div class="dropdown-menu">
+            <div class="dropdown-header-title">Platform Ekosistem Digital WARHEAD SHOP</div>
+            <div class="dropdown-grid">
+              <a href="https://tools.warhead1.shop" target="_blank" rel="noopener noreferrer" class="dropdown-item">
+                <img src="assets/img/eco/web-info.png" alt="Tools Warhead Shop">
+                <div>
+                  <span class="dropdown-item-title">Tools Warhead Shop</span>
+                  <span class="dropdown-item-desc">Platform berbagai tools digital</span>
+                </div>
+              </a>
+              
+              <a href="yna-prem.html" class="dropdown-item">
+                <img src="assets/img/logo-yna-prem.png" alt="WARHEAD PREM">
+                <div>
+                  <span class="dropdown-item-title">WARHEAD PREM</span>
+                  <span class="dropdown-item-desc">Dashboard Reseller Digital</span>
+                </div>
+              </a>
+              <a href="yna-apk-prem.html" class="dropdown-item">
+                <img src="assets/img/logo-yna-apk-prem.png" alt="WARHEAD APK PREM">
+                <div>
+                  <span class="dropdown-item-title">WARHEAD APK PREM</span>
+                  <span class="dropdown-item-desc">Reseller APK & Bot Auto</span>
+                </div>
+              </a>
+              <a href="yna-panel.html" class="dropdown-item">
+                <img src="assets/img/logo-yna-panel.png" alt="WARHEAD PANEL">
+                <div>
+                  <span class="dropdown-item-title">WARHEAD PANEL</span>
+                  <span class="dropdown-item-desc">Panel Hosting Pterodactyl</span>
+                </div>
+              </a>
+              <a href="yna-tourl.html" class="dropdown-item">
+                <img src="assets/img/logo-yna-tourl.png" alt="WARHEAD TOURL">
+                <div>
+                  <span class="dropdown-item-title">WARHEAD TOURL</span>
+                  <span class="dropdown-item-desc">Image Hosting & Shortlink</span>
+                </div>
+              </a>
+              <a href="yna-pay.html" class="dropdown-item">
+                <img src="assets/img/logo-yna-pay.png" alt="WARHEAD PAY">
+                <div>
+                  <span class="dropdown-item-title">WARHEAD PAY</span>
+                  <span class="dropdown-item-desc">Payment Gateway QRIS</span>
+                </div>
+              </a>
+              <a href="yna-convert.html" class="dropdown-item">
+                <img src="assets/img/logo-yna-convert.png" alt="WARHEAD CONVERT">
+                <div>
+                  <span class="dropdown-item-title">WARHEAD CONVERT</span>
+                  <span class="dropdown-item-desc">Kompresi & Konversi File</span>
+                </div>
+              </a>
+              <a href="yna-tools.html" class="dropdown-item">
+                <img src="assets/img/logo-yna-tools.png" alt="WARHEAD TOOLS">
+                <div>
+                  <span class="dropdown-item-title">WARHEAD TOOLS</span>
+                  <span class="dropdown-item-desc">Editing & Web Utility</span>
+                </div>
+              </a>
+              <a href="yna-ai.html" class="dropdown-item">
+                <img src="assets/img/logo-yna-ai.png" alt="WARHEAD AI">
+                <div>
+                  <span class="dropdown-item-title">WARHEAD AI</span>
+                  <span class="dropdown-item-desc">Asisten AI Cerdas</span>
+                </div>
+              </a>
+              <a href="yna-administration.html" class="dropdown-item" style="grid-column: span 2;">
+                <img src="assets/img/logo-yna-administration.png" alt="WARHEAD ADMINISTRATION">
+                <div>
+                  <span class="dropdown-item-title">WARHEAD ADMINISTRATION</span>
+                  <span class="dropdown-item-desc">Legalitas, Kebijakan Privasi & Syarat Layanan</span>
+                </div>
+              </a>
+            </div>
+            <div class="dropdown-footer-links">
+              <a href="order.html" class="dropdown-quick-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+                Cara Order
+              </a>
+              <a href="payment.html" class="dropdown-quick-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
+                Metode Pembayaran
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="order.html" class="nav-link">Cara Order</a>
+        <a href="payment.html" class="nav-link active">Pembayaran</a>
+        <a href="partner.html" class="nav-link">Partner</a>
+        <a href="faq.html" class="nav-link">FAQ</a>
+        <a href="kontak.html" class="nav-link">Kontak</a>
+        <a href="tentang.html" class="nav-link">Tentang</a>
+      </div>
+
+      <div class="header-actions">
+        <a href="https://wa.me/6285156766859?text=Halo%20Admin%20Warhead%20Shop,%20saya%20sudah%20bayar" target="_blank" rel="noopener" class="nav-cta-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <span>Konfirmasi WA</span>
+        </a>
+        <button id="menuToggle" class="menu-toggle" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile drawer -->
+  <aside id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <div class="drawer-inner">
+      <div class="drawer-header">
+        <a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+          <img src="assets/img/logo-utama.png" onerror="this.src='assets/img/logo.png'" alt="WARHEAD SHOP" class="drawer-logo">
+          <span style="font-family:var(--font-display);font-weight:700;font-size:1.1rem;color:#fff;">WARHEAD SHOP</span>
+        </a>
+        <button id="drawerClose" class="drawer-close" aria-label="Tutup menu">&times;</button>
+      </div>
+      <nav id="drawerNav" class="drawer-nav">
+        <div class="drawer-section">
+          <div class="drawer-section-title">Menu Utama</div>
+          <div class="drawer-list">
+            <a href="index.html" class="drawer-link-item"><span>Beranda</span></a>
+            <a href="produk.html" class="drawer-link-item"><span>Produk & Jasa</span><span class="drawer-link-badge">Katalog</span></a>
+            <a href="partner.html" class="drawer-link-item"><span>Partner</span><span class="drawer-link-badge" style="color:var(--warning)">Layanan</span></a>
+            <a href="faq.html" class="drawer-link-item"><span>FAQ & Informasi</span></a>
+            <a href="kontak.html" class="drawer-link-item"><span>Kontak Admin</span></a>
+            <a href="tentang.html" class="drawer-link-item"><span>Tentang WARHEAD SHOP (WARHEAD SHOP)</span></a>
+          </div>
+        </div>
+        <div class="drawer-section">
+          <div class="drawer-section-title">Produk Ekosistem Digital</div>
+          <div class="drawer-list">
+            <a href="https://tools.warhead1.shop" target="_blank" rel="noopener noreferrer" class="drawer-link-item"><img src="assets/img/eco/web-info.png" alt="Tools Warhead Shop" style="width:20px;height:20px;border-radius:4px;"><span>Tools Warhead Shop</span><span class="drawer-link-badge">Tools</span></a>
+            <a href="yna-prem.html" class="drawer-link-item"><img src="assets/img/logo-yna-prem.png" alt="WARHEAD PREM" style="width:20px;height:20px;border-radius:4px;"><span>WARHEAD PREM</span><span class="drawer-link-badge">Reseller</span></a>
+            <a href="yna-apk-prem.html" class="drawer-link-item"><img src="assets/img/logo-yna-apk-prem.png" alt="WARHEAD APK PREM" style="width:20px;height:20px;border-radius:4px;"><span>WARHEAD APK PREM</span><span class="drawer-link-badge">Bot Auto</span></a>
+            <a href="yna-panel.html" class="drawer-link-item"><img src="assets/img/logo-yna-panel.png" alt="WARHEAD PANEL" style="width:20px;height:20px;border-radius:4px;"><span>WARHEAD PANEL</span><span class="drawer-link-badge">Hosting</span></a>
+            <a href="yna-tourl.html" class="drawer-link-item"><img src="assets/img/logo-yna-tourl.png" alt="WARHEAD TOURL" style="width:20px;height:20px;border-radius:4px;"><span>WARHEAD TOURL</span><span class="drawer-link-badge">Image URL</span></a>
+            <a href="yna-pay.html" class="drawer-link-item"><img src="assets/img/logo-yna-pay.png" alt="WARHEAD PAY" style="width:20px;height:20px;border-radius:4px;"><span>WARHEAD PAY</span><span class="drawer-link-badge">QRIS</span></a>
+            <a href="yna-convert.html" class="drawer-link-item"><img src="assets/img/logo-yna-convert.png" alt="WARHEAD CONVERT" style="width:20px;height:20px;border-radius:4px;"><span>WARHEAD CONVERT</span><span class="drawer-link-badge">Tools</span></a>
+            <a href="yna-tools.html" class="drawer-link-item"><span>WARHEAD TOOLS</span></a>
+            <a href="yna-ai.html" class="drawer-link-item"><span>WARHEAD AI</span></a>
+            <a href="yna-administration.html" class="drawer-link-item"><span>WARHEAD ADMINISTRATION</span></a>
+          </div>
+        </div>
+        <div class="drawer-section">
+          <div class="drawer-section-title">Panduan & Order</div>
+          <div class="drawer-list">
+            <a href="order.html" class="drawer-link-item"><span>Cara Order</span></a>
+            <a href="payment.html" class="drawer-link-item active"><span>Metode Pembayaran</span></a>
+          </div>
+        </div>
+      </nav>
+      <div id="drawerSocial" class="drawer-social"></div>
+    </div>
+  </aside>
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+
+  <main>
+    <!-- ═══ 1. HERO SECTION ═══ -->
+    <section class="product-hero-wrap">
+      <div class="container">
+        <div class="hero-product-badge" data-aos="fade-down">
+          <span class="live-dot"></span>
+          Gateway Pembayaran Instan & Aman
+        </div>
+        <h1 class="hero-title" style="font-size:clamp(2.4rem, 5vw, 3.8rem);margin-bottom:var(--space-sm);" data-aos="fade-up">
+          METODE PEMBAYARAN
+        </h1>
+        <p class="hero-subtitle" style="max-width:640px;margin:0 auto var(--space-2xl);color:var(--muted);font-size:1.05rem;line-height:1.7;" data-aos="fade-up" data-aos-delay="100">
+          Pilihan metode pembayaran fleksibel tanpa ribet. Didukung QRIS Multi-Payment untuk semua Mobile Banking & E-Wallet di seluruh Indonesia serta transfer manual DANA, GoPay, transfer bank, dan e-wallet lainnya.
+        </p>
+      </div>
+    </section>
+
+    <!-- ═══ 2. GATEWAY SHOWCASE (QRIS, DANA, GOPAY) ═══ -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        
+        <div class="grid-3" data-aos="fade-up">
+          
+          <!-- 1. QRIS UTAMA (CARD UTAMA) -->
+          <div class="qris-box-wrap glass-card" style="grid-column: span 1;">
+            <div style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:var(--radius-full);background:rgba(34,211,238,0.15);border:1px solid rgba(34,211,238,0.3);color:#22d3ee;font-size:0.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:var(--space-md);">
+              ALL PAYMENT SUPPORTED
+            </div>
+            <h3 style="font-size:1.3rem;font-weight:700;color:#fff;margin-bottom:4px;">QRIS Multi-Payment</h3>
+            <p style="font-size:0.85rem;color:var(--muted);margin-bottom:var(--space-lg);">Semua Bank & Seluruh E-Wallet</p>
+
+            <div class="qris-img-frame">
+              <img src="assets/img/qris-warhead-multipayment-2026.jpg" alt="QRIS WARHEAD SHOP">
+            </div>
+
+            <div style="font-size:0.8rem;color:var(--text-secondary);line-height:1.5;margin-bottom:var(--space-lg);">
+              BCA, Mandiri, BRI, BNI, BSI, DANA, GoPay, OVO, ShopeePay, LinkAja, Seabank, Jago.
+            </div>
+
+            <a href="assets/img/qris-warhead-multipayment-2026.jpg" download="QRIS-WARHEAD-STORE.jpg" class="payment-copy-btn" style="text-decoration:none;justify-content:center;width:100%;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Unduh Gambar QRIS
+            </a>
+          </div>
+
+          <!-- 2. DANA RESMI -->
+          <div class="glass-card" style="padding:var(--space-2xl);display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(34,211,238,0.3);">
+            <div>
+              <div style="width:48px;height:48px;border-radius:14px;background:rgba(34,211,238,0.15);border:1px solid rgba(34,211,238,0.4);color:#22d3ee;display:flex;align-items:center;justify-content:center;margin-bottom:var(--space-md);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
+              </div>
+              <span class="route-badge" style="background:rgba(34,211,238,0.15);color:#22d3ee;border:1px solid rgba(34,211,238,0.3);">
+                E-WALLET DANA
+              </span>
+              <h3 style="font-size:1.35rem;font-weight:700;color:#fff;margin-bottom:4px;">Transfer DANA</h3>
+              <p style="font-size:0.85rem;color:var(--muted);margin-bottom:var(--space-lg);">Tanpa biaya admin antar akun DANA</p>
+
+              <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-lg);padding:var(--space-md);margin-bottom:var(--space-lg);">
+                <div style="font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;">Nomor Akun DANA:</div>
+                <div style="font-size:1.25rem;font-weight:800;color:#22d3ee;font-family:var(--font-display);margin:4px 0;">0851-5676-6858</div>
+                <div style="font-size:0.8rem;color:var(--text-secondary);">a.n. Muhammad Ramadani</div>
+              </div>
+            </div>
+
+            <button class="payment-copy-btn" onclick="YNA.copyText('085156766859', 'Nomor DANA tersalin!')" style="width:100%;justify-content:center;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Salin Nomor DANA
+            </button>
+          </div>
+
+          <!-- 3. GOPAY RESMI -->
+          <div class="glass-card" style="padding:var(--space-2xl);display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(52,211,153,0.3);">
+            <div>
+              <div style="width:48px;height:48px;border-radius:14px;background:rgba(52,211,153,0.15);border:1px solid rgba(52,211,153,0.4);color:#34d399;display:flex;align-items:center;justify-content:center;margin-bottom:var(--space-md);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg>
+              </div>
+              <span class="route-badge" style="background:rgba(52,211,153,0.15);color:#34d399;border:1px solid rgba(52,211,153,0.3);">
+                E-WALLET GOPAY
+              </span>
+              <h3 style="font-size:1.35rem;font-weight:700;color:#fff;margin-bottom:4px;">Transfer GoPay</h3>
+              <p style="font-size:0.85rem;color:var(--muted);margin-bottom:var(--space-lg);">Transfer cepat & instan verifikasi</p>
+
+              <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-lg);padding:var(--space-md);margin-bottom:var(--space-lg);">
+                <div style="font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;">Nomor Akun GoPay:</div>
+                <div style="font-size:1.25rem;font-weight:800;color:#34d399;font-family:var(--font-display);margin:4px 0;">0851-5676-6859</div>
+                <div style="font-size:0.8rem;color:var(--text-secondary);">a.n. Muhammad Ramadanu</div>
+              </div>
+            </div>
+
+            <button class="payment-copy-btn" onclick="YNA.copyText('085156766859', 'Nomor GoPay tersalin!')" style="width:100%;justify-content:center;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Salin Nomor GoPay
+            </button>
+          </div>
+
+          <!-- METODE PEMBAYARAN BNI -->
+          <div class="glass-card" style="padding:var(--space-2xl);display:flex;flex-direction:column;justify-content:space-between;border:1px solid #f9731655;">
+            <div>
+              <div style="width:48px;height:48px;border-radius:14px;background:#f9731626;border:1px solid #f9731666;color:#f97316;display:flex;align-items:center;justify-content:center;margin-bottom:var(--space-md);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              </div>
+              <span class="route-badge" style="background:#f9731626;color:#f97316;border:1px solid #f9731655;">BANK BNI</span>
+              <h3 style="font-size:1.35rem;font-weight:700;color:#fff;margin:8px 0 4px;">Transfer BNI</h3>
+              <p style="font-size:0.85rem;color:var(--muted);margin-bottom:var(--space-lg);">Transfer ke rekening BNI atas nama pemilik rekening.</p>
+              <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-lg);padding:var(--space-md);margin-bottom:var(--space-lg);">
+                <div style="font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;">Nomor Rekening BNI:</div>
+                <div style="font-size:1.25rem;font-weight:800;color:#f97316;font-family:var(--font-display);margin:4px 0;overflow-wrap:anywhere;">1480596936</div>
+                <div style="font-size:0.8rem;color:var(--text-secondary);">a.n. Muhammad Ramadani</div>
+              </div>
+            </div>
+            <button class="payment-copy-btn" onclick="YNA.copyText('1480596936', 'Nomor BNI tersalin!')" style="width:100%;justify-content:center;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Salin Nomor BNI
+            </button>
+          </div>
+
+          <!-- METODE PEMBAYARAN BCA -->
+          <div class="glass-card" style="padding:var(--space-2xl);display:flex;flex-direction:column;justify-content:space-between;border:1px solid #60a5fa55;">
+            <div>
+              <div style="width:48px;height:48px;border-radius:14px;background:#60a5fa26;border:1px solid #60a5fa66;color:#60a5fa;display:flex;align-items:center;justify-content:center;margin-bottom:var(--space-md);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              </div>
+              <span class="route-badge" style="background:#60a5fa26;color:#60a5fa;border:1px solid #60a5fa55;">BANK BCA</span>
+              <h3 style="font-size:1.35rem;font-weight:700;color:#fff;margin:8px 0 4px;">Transfer BCA</h3>
+              <p style="font-size:0.85rem;color:var(--muted);margin-bottom:var(--space-lg);">Transfer ke rekening BCA atas nama pemilik rekening.</p>
+              <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-lg);padding:var(--space-md);margin-bottom:var(--space-lg);">
+                <div style="font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;">Nomor Rekening BCA:</div>
+                <div style="font-size:1.25rem;font-weight:800;color:#60a5fa;font-family:var(--font-display);margin:4px 0;overflow-wrap:anywhere;">3540537452</div>
+                <div style="font-size:0.8rem;color:var(--text-secondary);">a.n. Muhammad Ramadani</div>
+              </div>
+            </div>
+            <button class="payment-copy-btn" onclick="YNA.copyText('3540537452', 'Nomor BCA tersalin!')" style="width:100%;justify-content:center;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Salin Nomor BCA
+            </button>
+          </div>
+
+          <!-- METODE PEMBAYARAN BLU BCA -->
+          <div class="glass-card" style="padding:var(--space-2xl);display:flex;flex-direction:column;justify-content:space-between;border:1px solid #38bdf855;">
+            <div>
+              <div style="width:48px;height:48px;border-radius:14px;background:#38bdf826;border:1px solid #38bdf866;color:#38bdf8;display:flex;align-items:center;justify-content:center;margin-bottom:var(--space-md);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              </div>
+              <span class="route-badge" style="background:#38bdf826;color:#38bdf8;border:1px solid #38bdf855;">BLU BCA</span>
+              <h3 style="font-size:1.35rem;font-weight:700;color:#fff;margin:8px 0 4px;">Transfer BLU BCA</h3>
+              <p style="font-size:0.85rem;color:var(--muted);margin-bottom:var(--space-lg);">Transfer ke rekening BLU BCA atas nama pemilik rekening.</p>
+              <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-lg);padding:var(--space-md);margin-bottom:var(--space-lg);">
+                <div style="font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;">Nomor Rekening BLU BCA:</div>
+                <div style="font-size:1.25rem;font-weight:800;color:#38bdf8;font-family:var(--font-display);margin:4px 0;overflow-wrap:anywhere;">003312342699</div>
+                <div style="font-size:0.8rem;color:var(--text-secondary);">a.n. Muhammad Ramadani</div>
+              </div>
+            </div>
+            <button class="payment-copy-btn" onclick="YNA.copyText('003312342699', 'Nomor BLU BCA tersalin!')" style="width:100%;justify-content:center;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Salin Nomor BLU BCA
+            </button>
+          </div>
+
+          <!-- METODE PEMBAYARAN SEABANK -->
+          <div class="glass-card" style="padding:var(--space-2xl);display:flex;flex-direction:column;justify-content:space-between;border:1px solid #fb923c55;">
+            <div>
+              <div style="width:48px;height:48px;border-radius:14px;background:#fb923c26;border:1px solid #fb923c66;color:#fb923c;display:flex;align-items:center;justify-content:center;margin-bottom:var(--space-md);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              </div>
+              <span class="route-badge" style="background:#fb923c26;color:#fb923c;border:1px solid #fb923c55;">SEABANK</span>
+              <h3 style="font-size:1.35rem;font-weight:700;color:#fff;margin:8px 0 4px;">Transfer SeaBank</h3>
+              <p style="font-size:0.85rem;color:var(--muted);margin-bottom:var(--space-lg);">Transfer ke rekening SeaBank atas nama pemilik rekening.</p>
+              <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-lg);padding:var(--space-md);margin-bottom:var(--space-lg);">
+                <div style="font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;">Nomor Rekening SeaBank:</div>
+                <div style="font-size:1.25rem;font-weight:800;color:#fb923c;font-family:var(--font-display);margin:4px 0;overflow-wrap:anywhere;">901039276750</div>
+                <div style="font-size:0.8rem;color:var(--text-secondary);">a.n. Muhammad Ramadani</div>
+              </div>
+            </div>
+            <button class="payment-copy-btn" onclick="YNA.copyText('901039276750', 'Nomor SeaBank tersalin!')" style="width:100%;justify-content:center;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Salin Nomor SeaBank
+            </button>
+          </div>
+
+          <!-- METODE PEMBAYARAN BANK JAGO -->
+          <div class="glass-card" style="padding:var(--space-2xl);display:flex;flex-direction:column;justify-content:space-between;border:1px solid #34d39955;">
+            <div>
+              <div style="width:48px;height:48px;border-radius:14px;background:#34d39926;border:1px solid #34d39966;color:#34d399;display:flex;align-items:center;justify-content:center;margin-bottom:var(--space-md);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              </div>
+              <span class="route-badge" style="background:#34d39926;color:#34d399;border:1px solid #34d39955;">BANK JAGO</span>
+              <h3 style="font-size:1.35rem;font-weight:700;color:#fff;margin:8px 0 4px;">Transfer Bank Jago</h3>
+              <p style="font-size:0.85rem;color:var(--muted);margin-bottom:var(--space-lg);">Transfer ke rekening Bank Jago atas nama pemilik rekening.</p>
+              <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-lg);padding:var(--space-md);margin-bottom:var(--space-lg);">
+                <div style="font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;">Nomor Rekening Bank Jago:</div>
+                <div style="font-size:1.25rem;font-weight:800;color:#34d399;font-family:var(--font-display);margin:4px 0;overflow-wrap:anywhere;">109463788737</div>
+                <div style="font-size:0.8rem;color:var(--text-secondary);">a.n. Muhammad Ramadani</div>
+              </div>
+            </div>
+            <button class="payment-copy-btn" onclick="YNA.copyText('109463788737', 'Nomor Bank Jago tersalin!')" style="width:100%;justify-content:center;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Salin Nomor Bank Jago
+            </button>
+          </div>
+
+          <!-- METODE PEMBAYARAN OVO -->
+          <div class="glass-card" style="padding:var(--space-2xl);display:flex;flex-direction:column;justify-content:space-between;border:1px solid #a78bfa55;">
+            <div>
+              <div style="width:48px;height:48px;border-radius:14px;background:#a78bfa26;border:1px solid #a78bfa66;color:#a78bfa;display:flex;align-items:center;justify-content:center;margin-bottom:var(--space-md);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              </div>
+              <span class="route-badge" style="background:#a78bfa26;color:#a78bfa;border:1px solid #a78bfa55;">E-WALLET OVO</span>
+              <h3 style="font-size:1.35rem;font-weight:700;color:#fff;margin:8px 0 4px;">Transfer OVO</h3>
+              <p style="font-size:0.85rem;color:var(--muted);margin-bottom:var(--space-lg);">Transfer ke rekening OVO atas nama pemilik rekening.</p>
+              <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-lg);padding:var(--space-md);margin-bottom:var(--space-lg);">
+                <div style="font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;">Nomor OVO:</div>
+                <div style="font-size:1.25rem;font-weight:800;color:#a78bfa;font-family:var(--font-display);margin:4px 0;overflow-wrap:anywhere;">085156766859</div>
+                <div style="font-size:0.8rem;color:var(--text-secondary);">a.n. Muhammad Ramadani</div>
+              </div>
+            </div>
+            <button class="payment-copy-btn" onclick="YNA.copyText('085156766859', 'Nomor OVO tersalin!')" style="width:100%;justify-content:center;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Salin Nomor OVO
+            </button>
+          </div>
+
+          <!-- METODE PEMBAYARAN SHOPEEPAY -->
+          <div class="glass-card" style="padding:var(--space-2xl);display:flex;flex-direction:column;justify-content:space-between;border:1px solid #fb923c55;">
+            <div>
+              <div style="width:48px;height:48px;border-radius:14px;background:#fb923c26;border:1px solid #fb923c66;color:#fb923c;display:flex;align-items:center;justify-content:center;margin-bottom:var(--space-md);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              </div>
+              <span class="route-badge" style="background:#fb923c26;color:#fb923c;border:1px solid #fb923c55;">E-WALLET SHOPEEPAY</span>
+              <h3 style="font-size:1.35rem;font-weight:700;color:#fff;margin:8px 0 4px;">Transfer ShopeePay</h3>
+              <p style="font-size:0.85rem;color:var(--muted);margin-bottom:var(--space-lg);">Transfer ke rekening ShopeePay atas nama pemilik rekening.</p>
+              <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-lg);padding:var(--space-md);margin-bottom:var(--space-lg);">
+                <div style="font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;">Nomor ShopeePay:</div>
+                <div style="font-size:1.25rem;font-weight:800;color:#fb923c;font-family:var(--font-display);margin:4px 0;overflow-wrap:anywhere;">085156766859</div>
+                <div style="font-size:0.8rem;color:var(--text-secondary);">a.n. Muhammad Ramadani</div>
+              </div>
+            </div>
+            <button class="payment-copy-btn" onclick="YNA.copyText('085156766859', 'Nomor ShopeePay tersalin!')" style="width:100%;justify-content:center;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Salin Nomor ShopeePay
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══ 3. FORMULIR KONFIRMASI PEMBAYARAN CEPAT ═══ -->
+    <section class="section" style="padding-top:0;">
+      <div class="container" style="max-width:760px;">
+        <div class="glass-card" style="padding:var(--space-3xl);border:1px solid rgba(192,38,211,0.35);" data-aos="fade-up">
+          <div style="text-align:center;margin-bottom:var(--space-2xl);">
+            <div style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:var(--radius-full);background:rgba(192,38,211,0.15);border:1px solid rgba(192,38,211,0.3);color:#e879f9;font-size:0.75rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:var(--space-xs);">
+              VERIFIKASI TRANSAKSI
+            </div>
+            <h2 style="font-size:clamp(1.6rem, 3.5vw, 2.2rem);color:#fff;margin-bottom:6px;">Konfirmasi Pembayaran Anda</h2>
+            <p style="color:var(--muted);font-size:0.9rem;">Isi formulir singkat ini untuk membuat format konfirmasi otomatis ke WhatsApp Admin</p>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-md);margin-bottom:var(--space-md);">
+            <div>
+              <label style="display:block;font-size:0.82rem;font-weight:600;color:var(--muted);margin-bottom:6px;">Nama Pembeli / Akun</label>
+              <input type="text" id="confirmName" placeholder="Contoh: Budi Santoso" class="form-input-cyber">
+            </div>
+            <div>
+              <label style="display:block;font-size:0.82rem;font-weight:600;color:var(--muted);margin-bottom:6px;">Nominal Transfer (Rp)</label>
+              <input type="text" id="confirmAmount" placeholder="Contoh: 340.000" class="form-input-cyber">
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-md);margin-bottom:var(--space-xl);">
+            <div>
+              <label style="display:block;font-size:0.82rem;font-weight:600;color:var(--muted);margin-bottom:6px;">Produk / Layanan</label>
+              <input type="text" id="confirmProduct" placeholder="Contoh: Netflix 1 Bulan" class="form-input-cyber">
+            </div>
+            <div>
+              <label style="display:block;font-size:0.82rem;font-weight:600;color:var(--muted);margin-bottom:6px;">Metode Pembayaran</label>
+              <select id="confirmMethod" class="form-input-cyber" style="background:#0e0a1e;">
+                <option value="QRIS Multi-Payment">QRIS Multi-Payment</option>
+                <option value="Transfer DANA (0851-5676-6859)">Transfer DANA (0851-5676-6859)</option>
+                <option value="Transfer GoPay (0851-5676-6859)">Transfer GoPay (0851-5676-6859)</option>
+                <option value="Transfer BNI (1480596936)">Transfer BNI (1480596936)</option>
+                <option value="Transfer BCA (3540537452)">Transfer BCA (3540537452)</option>
+                <option value="Transfer BLU BCA (003312342699)">Transfer BLU BCA (003312342699)</option>
+                <option value="Transfer SeaBank (901039276750)">Transfer SeaBank (901039276750)</option>
+                <option value="Transfer Bank Jago (109463788737)">Transfer Bank Jago (109463788737)</option>
+                <option value="Transfer OVO (085156766859)">Transfer OVO (085156766859)</option>
+                <option value="Transfer ShopeePay (085156766859)">Transfer ShopeePay (085156766859)</option>
+              </select>
+            </div>
+          </div>
+
+          <button id="btnSendConfirmation" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Kirim Bukti Pembayaran via WhatsApp
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 4. CATATAN & KETENTUAN PEMBAYARAN ═══ -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="section-head" data-aos="fade-up">
+          <span class="section-label">PANDUAN KEAMANAN</span>
+          <h2 class="section-title">Catatan Penting Pembayaran</h2>
+          <p class="section-desc">Perhatikan informasi berikut untuk memastikan transaks< anda diproses dengan aman, tepat, dan dapat diverifikasi secara otomatis</p>
+        </div>
+
+        <div class="grid-2" data-aos="fade-up">
+          <div class="glass-card" style="padding:var(--space-xl);display:flex;gap:14px;align-items:flex-start;">
+            <div style="color:#22d3ee;font-size:1.2rem;font-weight:800;">✓</div>
+            <div>
+              <div style="font-weight:700;color:#fff;margin-bottom:4px;">Pastikan Nominal Transfer Sudah Sesuai</div>
+              <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.6;margin:0;">
+                Transfer pembayaran sesuai dengan nominal yang tertera pada pesanan agar proses verifikasi otomatis dapat berjalan dengan lancar.
+              </p>
+            </div>
+          </div>
+
+          <div class="glass-card" style="padding:var(--space-xl);display:flex;gap:14px;align-items:flex-start;">
+            <div style="color:#22d3ee;font-size:1.2rem;font-weight:800;">✓</div>
+            <div>
+              <div style="font-weight:700;color:#fff;margin-bottom:4px;">Sertakan Screenshot Bukti Transfer atau Transaksi</div>
+              <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.6;margin:0;">
+                Setelah melakukan transfer atau pembayaran melalui QRIS yang tertera, simpan bukti transaksi dan kirimkan kepada admin WARHEAD SHOP untuk proses verifikasi.
+              </p>
+            </div>
+          </div>
+
+          <div class="glass-card" style="padding:var(--space-xl);display:flex;gap:14px;align-items:flex-start;">
+            <div style="color:#22d3ee;font-size:1.2rem;font-weight:800;">✓</div>
+            <div>
+              <div style="font-weight:700;color:#fff;margin-bottom:4px;">Hanya Gunakan Rekening Resmi</div>
+              <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.6;margin:0;">
+                Pastikan pembayaran dilakukan hanya melalui rekening, e-wallet, atau QRIS resmi WARHEAD SHOP. Untuk rekening bank atau e-wallet, hanya atas nama <strong>Muhammad Ramadani</strong> dan QRIS resmi WARHEAD SHOP.
+              </p>
+            </div>
+          </div>
+
+          <div class="glass-card" style="padding:var(--space-xl);display:flex;gap:14px;align-items:flex-start;">
+            <div style="color:#22d3ee;font-size:1.2rem;font-weight:800;">✓</div>
+            <div>
+              <div style="font-weight:700;color:#fff;margin-bottom:4px;">Verifikasi Instan 24/7</div>
+              <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.6;margin:0;">
+                Pembayaran via Bot Telegram diverifikasi otomatis 1-5 detik, sedangkan pesanan admin diverifikasi 1-5 menit.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="mainFooter" class="footer"></footer>
+
+  <!-- Scripts -->
+  <script src="setting.js?v=limitbotrename2026"></script>
+    <script src="settings.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/liquid-canvas.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const btn = document.getElementById('btnSendConfirmation');
+      if (btn) {
+        btn.addEventListener('click', () => {
+          const name = document.getElementById('confirmName').value.trim() || 'Pelanggan';
+          const amount = document.getElementById('confirmAmount').value.trim() || '-';
+          const product = document.getElementById('confirmProduct').value.trim() || 'Produk Digital';
+          const method = document.getElementById('confirmMethod').value;
+
+          const text = `Halo Admin WARHEAD SHOP,\n\nSaya telah melakukan pembayaran dengan rincian berikut:\n- Nama: ${name}\n- Produk: ${product}\n- Nominal: Rp ${amount}\n- Metode: ${method}\n\nMohon segera diproses dan diverifikasi. Terima kasih!`;
+          window.open('https://wa.me/6285156766859?text=' + encodeURIComponent(text), '_blank');
+        });
+      }
+    });
+  </script>
+</body>
+</html>
